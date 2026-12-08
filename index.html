@@ -4,60 +4,58 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Física — Dilatação Térmica: teoria, simuladores e exercícios</title>
-<meta name="description" content="Estude Dilatação Térmica (linear, superficial, volumétrica e de líquidos) com simuladores interativos e exercícios resolvidos passo a passo.">
+<meta name="description" content="Dilatação térmica linear, superficial, volumétrica e de líquidos: simuladores, teoria em tópicos e exercícios resolvidos passo a passo.">
 <link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
 <link rel="stylesheet" href="assets/css/style.css">
-<script>
-  // aplica o tema salvo antes de desenhar a página (evita "piscar")
-  (function(){try{var t=localStorage.getItem('dt-theme');if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
-</script>
 </head>
 <body>
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
 <div class="topbar">
-  <button class="btn" id="menuBtn" aria-controls="sidebar" aria-expanded="false">☰ Sumário</button>
+  <button class="btn" id="menuBtn" aria-controls="sidebar" aria-expanded="false">Sumário</button>
   <b>Dilatação Térmica</b>
-  <button class="btn" data-theme-toggle aria-label="Alternar modo claro/escuro">🌓</button>
 </div>
 <div class="scrim" id="scrim"></div>
 
 <div class="layout">
   <aside class="sidebar" id="sidebar" aria-label="Sumário">
     <div class="brand">
-      <div class="logo" aria-hidden="true">🌡️</div>
-      <div><b>Dilatação Térmica</b><small>Física · Termologia</small></div>
+      <b>Dilatação Térmica</b>
+      <small>Física · Termologia</small>
     </div>
 
     <nav class="toc" aria-label="Áreas de estudo">
-      <span class="toc-label">Áreas de estudo</span>
-      <a href="#inicio" data-area="inicio"><span class="ico">⚛️</span>Conceitos iniciais</a>
+      <span class="toc-label">Sumário</span>
+      <a href="#inicio" data-area="inicio"><span class="ico">0.</span>Conceitos iniciais</a>
       <div class="sub"><a href="#inicio/sim">Simulador</a><a href="#inicio/teoria">Teoria</a><a href="#inicio/exercicios">Exercícios</a></div>
-      <a href="#linear" data-area="linear"><span class="ico">📏</span>Dilatação linear</a>
+      <a href="#linear" data-area="linear"><span class="ico">1.</span>Dilatação linear</a>
       <div class="sub"><a href="#linear/sim">Simulador</a><a href="#linear/teoria">Teoria</a><a href="#linear/pegadinhas">Pegadinhas</a><a href="#linear/exercicios">Exercícios</a></div>
-      <a href="#superficial" data-area="superficial"><span class="ico">⬛</span>Dilatação superficial</a>
+      <a href="#superficial" data-area="superficial"><span class="ico">2.</span>Dilatação superficial</a>
       <div class="sub"><a href="#superficial/sim">Simulador</a><a href="#superficial/teoria">Teoria</a><a href="#superficial/pegadinhas">Pegadinhas</a><a href="#superficial/exercicios">Exercícios</a></div>
-      <a href="#volumetrica" data-area="volumetrica"><span class="ico">🧊</span>Dilatação volumétrica</a>
+      <a href="#volumetrica" data-area="volumetrica"><span class="ico">3.</span>Dilatação volumétrica</a>
       <div class="sub"><a href="#volumetrica/sim">Simulador</a><a href="#volumetrica/teoria">Teoria</a><a href="#volumetrica/pegadinhas">Pegadinhas</a><a href="#volumetrica/exercicios">Exercícios</a></div>
-      <a href="#liquidos" data-area="liquidos"><span class="ico">🧪</span>Dilatação dos líquidos</a>
+      <a href="#liquidos" data-area="liquidos"><span class="ico">4.</span>Dilatação dos líquidos</a>
       <div class="sub"><a href="#liquidos/sim">Simulador</a><a href="#liquidos/teoria">Teoria</a><a href="#liquidos/pegadinhas">Pegadinhas</a><a href="#liquidos/exercicios">Exercícios</a></div>
-      <a href="#aplicacoes" data-area="aplicacoes"><span class="ico">⚡</span>Lâmina bimetálica e aplicações</a>
+      <a href="#aplicacoes" data-area="aplicacoes"><span class="ico">5.</span>Lâmina bimetálica e aplicações</a>
       <div class="sub"><a href="#aplicacoes/sim">Simulador</a><a href="#aplicacoes/teoria">Teoria</a><a href="#aplicacoes/exercicios">Exercícios</a></div>
     </nav>
 
     <div class="side-foot">
-      <div class="scoreboard" aria-live="polite">Acertos no total: <b id="globalScore">0</b> de <span id="globalTotal">0</span></div>
-      <button class="theme-btn" data-theme-toggle aria-label="Alternar modo claro/escuro">🌓 <span>Modo claro/escuro</span></button>
+      <div class="scoreboard" aria-live="polite">Acertos: <b id="globalScore">0</b> de <span id="globalTotal">0</span></div>
     </div>
   </aside>
 
   <main id="conteudo">
     <header class="hero">
       <div class="mini">Física · Termologia · Ensino Médio e vestibulares</div>
-      <h1>Dilatação Térmica: veja, mexa e resolva</h1>
-      <p>Cada área começa com um simulador interativo. Depois vêm a teoria, as pegadinhas mais comuns e um banco de questões
-        <b>simplificadas, fáceis, médias e difíceis</b> (até nível ENEM, FUVEST e UFMG), todas com resolução passo a passo.</p>
-      <div class="chips"><span class="chip">6 simuladores</span><span class="chip" id="chipQ">questões resolvidas</span><span class="chip">Modo escuro</span></div>
+      <h1>Dilatação Térmica</h1>
+      <div><b>Como estudar cada área:</b></div>
+      <ol>
+        <li>Simulador: mexa nos controles e observe.</li>
+        <li>Teoria: tópicos e fórmulas.</li>
+        <li>Pegadinhas: erros mais comuns.</li>
+        <li>Exercícios: simplificados, fáceis, médios e difíceis, com resolução passo a passo (<span id="chipQ">questões</span>).</li>
+      </ol>
     </header>
 
     <!-- =========================================================
@@ -67,39 +65,47 @@
       <div class="area-head">
         <div class="eyebrow">Área 0</div>
         <h2 id="h-inicio">Conceitos iniciais: por que os corpos dilatam?</h2>
-        <p>Comece pelo mundo microscópico: aqueça e resfrie um sólido e observe as partículas.</p>
-        <div class="steps-nav"><a href="#inicio/sim">① Simulador</a><a href="#inicio/teoria">② Teoria</a><a href="#inicio/exercicios">③ Exercícios</a></div>
+        <div class="steps-nav"><a href="#inicio/sim">1. Simulador</a><a href="#inicio/teoria">2. Teoria</a><a href="#inicio/exercicios">3. Exercícios</a></div>
       </div>
 
-      <h3 class="block-title" id="inicio-sim"><span class="num">1</span>Simulador: agitação das partículas</h3>
+      <h3 class="block-title" id="inicio-sim"><span class="num">1.</span>Simulador: agitação das partículas</h3>
       <div class="sim" data-sim="particulas"></div>
 
-      <h3 class="block-title" id="inicio-teoria"><span class="num">2</span>Teoria</h3>
+      <h3 class="block-title" id="inicio-teoria"><span class="num">2.</span>Teoria</h3>
       <div class="grid2">
         <div class="card">
-          <h4>Temperatura = agitação</h4>
-          <p>A <b>temperatura</b> de um corpo mede o grau médio de agitação das partículas (átomos e moléculas) que o formam.</p>
-          <p>No sólido, as partículas não ficam paradas: elas <b>vibram</b> em torno de posições de equilíbrio, presas umas às outras por forças elétricas.</p>
+          <h4>Temperatura</h4>
+          <ul>
+            <li>Mede o grau médio de <b>agitação</b> das partículas.</li>
+            <li>Nos sólidos, as partículas <b>vibram</b> em torno de posições fixas.</li>
+          </ul>
         </div>
         <div class="card">
-          <h4>Aquecer → dilatar · Resfriar → contrair</h4>
-          <p><b>Aquecimento:</b> o corpo recebe energia térmica, as partículas vibram com maior amplitude e passam a ocupar, em média, mais espaço. Resultado: <b>dilatação (expansão) térmica</b>.</p>
-          <p><b>Resfriamento:</b> a agitação diminui, a distância média entre as partículas diminui e o corpo sofre <b>contração térmica</b>.</p>
+          <h4>Aquecer e resfriar</h4>
+          <ul>
+            <li><b>Aquecimento:</b> vibração maior → partículas mais afastadas → <b>dilatação</b>.</li>
+            <li><b>Resfriamento:</b> vibração menor → partículas mais próximas → <b>contração</b>.</li>
+          </ul>
         </div>
       </div>
       <div class="card">
-        <h4>Os três “tipos” de dilatação</h4>
-        <p>Todo corpo real dilata nas três dimensões. Na prática, escolhemos o modelo conforme a dimensão que importa:</p>
-        <div class="grid3">
-          <div class="callout info"><b class="t">Linear (1D)</b>Fios, barras, trilhos: interessa o <b>comprimento</b>. Coeficiente \(\alpha\).</div>
-          <div class="callout info"><b class="t">Superficial (2D)</b>Chapas, placas, pisos: interessa a <b>área</b>. Coeficiente \(\beta = 2\alpha\).</div>
-          <div class="callout info"><b class="t">Volumétrica (3D)</b>Blocos, esferas, líquidos: interessa o <b>volume</b>. Coeficiente \(\gamma = 3\alpha\).</div>
-        </div>
-        <div class="formula">\[\frac{\alpha}{1} = \frac{\beta}{2} = \frac{\gamma}{3}\]<small>relação entre os coeficientes (materiais isotrópicos)</small></div>
-        <p>Variação de temperatura: \(\Delta T = T_{\text{final}} - T_{\text{inicial}}\). Uma variação de \(1\,{}^\circ\text{C}\) é igual a uma variação de \(1\,\text{K}\); por isso os coeficientes podem ser dados em \(^\circ\text{C}^{-1}\) ou em \(\text{K}^{-1}\) com o mesmo valor.</p>
+        <h4>Tipos de dilatação</h4>
+        <ul>
+          <li><b>Linear (1D):</b> comprimento. Ex.: fios, barras, trilhos. Coeficiente \(\alpha\).</li>
+          <li><b>Superficial (2D):</b> área. Ex.: chapas, pisos. Coeficiente \(\beta\).</li>
+          <li><b>Volumétrica (3D):</b> volume. Ex.: blocos, esferas, líquidos. Coeficiente \(\gamma\).</li>
+        </ul>
+        <p class="lbl">Relação entre os coeficientes:</p>
+        <div class="formula">\[\frac{\alpha}{1} = \frac{\beta}{2} = \frac{\gamma}{3}\]</div>
+        <p class="lbl">Variação de temperatura:</p>
+        <div class="formula">\[\Delta T = T_{\text{final}} - T_{\text{inicial}}\]</div>
+        <ul>
+          <li>Variar \(1\,{}^\circ\text{C}\) é o mesmo que variar \(1\,\text{K}\).</li>
+          <li>Por isso, \(\alpha\) tem o mesmo valor em \({}^\circ\text{C}^{-1}\) e em \(\text{K}^{-1}\).</li>
+        </ul>
       </div>
 
-      <h3 class="block-title" id="inicio-exercicios"><span class="num">3</span>Exercícios</h3>
+      <h3 class="block-title" id="inicio-exercicios"><span class="num">3.</span>Exercícios</h3>
       <div class="exercises" data-area="inicio"></div>
     </section>
 
@@ -108,57 +114,67 @@
          ========================================================= -->
     <section class="area" id="area-linear" data-area="linear" aria-labelledby="h-linear">
       <div class="area-head">
-        <div class="eyebrow">Área 1 · 1D</div>
+        <div class="eyebrow">Área 1</div>
         <h2 id="h-linear">Dilatação linear</h2>
-        <p>Corpos em que o comprimento predomina: fios elétricos, barras metálicas, trilhos de trem.</p>
-        <div class="steps-nav"><a href="#linear/sim">① Simulador</a><a href="#linear/teoria">② Teoria</a><a href="#linear/pegadinhas">③ Pegadinhas</a><a href="#linear/exercicios">④ Exercícios</a></div>
+        <ul><li>Usada quando o comprimento predomina: fios, barras, trilhos.</li></ul>
+        <div class="steps-nav"><a href="#linear/sim">1. Simulador</a><a href="#linear/teoria">2. Teoria</a><a href="#linear/pegadinhas">3. Pegadinhas</a><a href="#linear/exercicios">4. Exercícios</a></div>
       </div>
 
-      <h3 class="block-title" id="linear-sim"><span class="num">1</span>Simulador: laboratório de dilatação linear</h3>
+      <h3 class="block-title" id="linear-sim"><span class="num">1.</span>Simulador: laboratório de dilatação linear</h3>
       <div class="sim" data-sim="linear"></div>
 
-      <h3 class="block-title" id="linear-teoria"><span class="num">2</span>Teoria</h3>
-      <div class="grid2">
-        <div class="card">
-          <h4>Equação fundamental</h4>
-          <div class="formula">\[\Delta L = L_0 \cdot \alpha \cdot \Delta T\]</div>
-          <ul class="legend">
-            <li>\(\Delta L = L - L_0\): variação do comprimento</li>
-            <li>\(L_0\): comprimento inicial</li>
-            <li>\(\alpha\): coeficiente de dilatação linear (\(^\circ\text{C}^{-1}\) ou \(\text{K}^{-1}\))</li>
-            <li>\(\Delta T = T_{\text{final}} - T_{\text{inicial}}\)</li>
-          </ul>
-        </div>
-        <div class="card">
-          <h4>Comprimento final</h4>
-          <div class="formula">\[L = L_0\,(1 + \alpha \cdot \Delta T)\]</div>
-          <p>Se \(\Delta T &gt; 0\) (aquecimento), \(\Delta L &gt; 0\): a barra aumenta. Se \(\Delta T &lt; 0\) (resfriamento), \(\Delta L &lt; 0\): a barra encolhe.</p>
-          <p>O gráfico \(L \times T\) é uma <b>reta</b>: a inclinação vale \(L_0\,\alpha\).</p>
-        </div>
+      <h3 class="block-title" id="linear-teoria"><span class="num">2.</span>Teoria</h3>
+      <div class="card">
+        <h4>Equação fundamental</h4>
+        <div class="formula">\[\Delta L = L_0 \cdot \alpha \cdot \Delta T\]</div>
+        <p class="lbl">Onde:</p>
+        <ul>
+          <li>\(\Delta L = L - L_0\): variação do comprimento.</li>
+          <li>\(L_0\): comprimento inicial.</li>
+          <li>\(\alpha\): coeficiente de dilatação linear (\({}^\circ\text{C}^{-1}\)).</li>
+          <li>\(\Delta T\): variação de temperatura.</li>
+        </ul>
+        <p class="lbl">Comprimento final:</p>
+        <div class="formula">\[L = L_0\,(1 + \alpha \cdot \Delta T)\]</div>
+        <p class="lbl">Sinais:</p>
+        <ul>
+          <li>\(\Delta T &gt; 0\) (aquecimento) → \(\Delta L &gt; 0\): aumenta.</li>
+          <li>\(\Delta T &lt; 0\) (resfriamento) → \(\Delta L &lt; 0\): diminui.</li>
+          <li>O gráfico \(L \times T\) é uma reta.</li>
+        </ul>
       </div>
       <div class="card">
         <h4>Coeficientes de dilatação linear (valores típicos)</h4>
         <table class="mat">
-          <thead><tr><th>Material</th><th>\(\alpha\) (\(10^{-6}\,{}^\circ\text{C}^{-1}\))</th><th>Onde aparece</th></tr></thead>
+          <thead><tr><th>Material</th><th>\(\alpha\) (\(10^{-6}\,{}^\circ\text{C}^{-1}\))</th><th>Exemplo de uso</th></tr></thead>
           <tbody>
-            <tr><td>Alumínio</td><td>23</td><td>panelas, esquadrias, cabos</td></tr>
-            <tr><td>Latão</td><td>19</td><td>conexões, instrumentos</td></tr>
+            <tr><td>Alumínio</td><td>23</td><td>panelas, esquadrias</td></tr>
+            <tr><td>Latão</td><td>19</td><td>conexões</td></tr>
             <tr><td>Cobre</td><td>17</td><td>fios elétricos</td></tr>
-            <tr><td>Ferro / aço</td><td>11 a 12</td><td>trilhos, pontes, estruturas</td></tr>
+            <tr><td>Ferro / aço</td><td>11 a 12</td><td>trilhos, pontes</td></tr>
             <tr><td>Concreto</td><td>≈ 12</td><td>pontes, lajes</td></tr>
             <tr><td>Vidro comum</td><td>9</td><td>janelas, frascos</td></tr>
-            <tr><td>Invar (liga Fe-Ni)</td><td>≈ 1,2</td><td>instrumentos de precisão</td></tr>
+            <tr><td>Invar (Fe-Ni)</td><td>≈ 1,2</td><td>instrumentos de precisão</td></tr>
           </tbody>
         </table>
-        <p style="font-size:13px;color:var(--text-muted)">Nos exercícios, use sempre o valor dado no enunciado — livros diferentes usam valores ligeiramente diferentes.</p>
+        <ul><li>Nos exercícios, use sempre o valor dado no enunciado.</li></ul>
       </div>
 
-      <h3 class="block-title" id="linear-pegadinhas"><span class="num">3</span>Pegadinhas frequentes</h3>
-      <div class="callout trap"><b class="t">⚠️ Pegadinha 1 — \(\Delta L\) não é \(L\)</b>\(\Delta L\) é <i>quanto aumentou</i>; \(L\) é o <i>comprimento final</i>. Se a questão pede o comprimento final, some: \(L = L_0 + \Delta L\).</div>
-      <div class="callout trap"><b class="t">⚠️ Unidades</b>\(\Delta L\) sai na <b>mesma unidade</b> de \(L_0\). Se \(L_0\) está em metros, \(\Delta L\) está em metros — converta para cm ou mm só no fim.</div>
-      <div class="callout trap"><b class="t">⚠️ Escala Fahrenheit</b>Se as temperaturas vierem em °F, converta a <b>variação</b>: \(\Delta T_C = \tfrac{5}{9}\,\Delta T_F\). Uma variação de \(180\,{}^\circ\text{F}\) equivale a \(100\,{}^\circ\text{C}\).</div>
+      <h3 class="block-title" id="linear-pegadinhas"><span class="num">3.</span>Pegadinhas frequentes</h3>
+      <div class="callout trap"><b class="t">Pegadinha 1 — \(\Delta L\) não é \(L\)</b>
+        <ul><li>\(\Delta L\): quanto aumentou.</li><li>\(L\): comprimento final.</li></ul>
+        <div class="formula">\[L = L_0 + \Delta L\]</div>
+      </div>
+      <div class="callout trap"><b class="t">Unidades</b>
+        <ul><li>\(\Delta L\) sai na mesma unidade de \(L_0\).</li><li>Converta para cm ou mm só no final.</li></ul>
+      </div>
+      <div class="callout trap"><b class="t">Escala Fahrenheit</b>
+        <ul><li>Converta a <b>variação</b> de temperatura:</li></ul>
+        <div class="formula">\[\Delta T_C = \frac{5}{9}\,\Delta T_F\]</div>
+        <ul><li>Exemplo: \(180\,{}^\circ\text{F}\) de variação \(= 100\,{}^\circ\text{C}\).</li></ul>
+      </div>
 
-      <h3 class="block-title" id="linear-exercicios"><span class="num">4</span>Exercícios</h3>
+      <h3 class="block-title" id="linear-exercicios"><span class="num">4.</span>Exercícios</h3>
       <div class="exercises" data-area="linear"></div>
     </section>
 
@@ -167,47 +183,57 @@
          ========================================================= -->
     <section class="area" id="area-superficial" data-area="superficial" aria-labelledby="h-superficial">
       <div class="area-head">
-        <div class="eyebrow">Área 2 · 2D</div>
+        <div class="eyebrow">Área 2</div>
         <h2 id="h-superficial">Dilatação superficial e o comportamento dos furos</h2>
-        <p>Chapas, placas, pisos e azulejos: a espessura é desprezível e o que interessa é a área.</p>
-        <div class="steps-nav"><a href="#superficial/sim">① Simulador</a><a href="#superficial/teoria">② Teoria</a><a href="#superficial/pegadinhas">③ Pegadinhas</a><a href="#superficial/exercicios">④ Exercícios</a></div>
+        <ul><li>Usada quando o que importa é a área: chapas, placas, pisos, azulejos.</li></ul>
+        <div class="steps-nav"><a href="#superficial/sim">1. Simulador</a><a href="#superficial/teoria">2. Teoria</a><a href="#superficial/pegadinhas">3. Pegadinhas</a><a href="#superficial/exercicios">4. Exercícios</a></div>
       </div>
 
-      <h3 class="block-title" id="superficial-sim"><span class="num">1</span>Simulador: chapa metálica com furo</h3>
+      <h3 class="block-title" id="superficial-sim"><span class="num">1.</span>Simulador: chapa metálica com furo</h3>
       <div class="sim" data-sim="superficial"></div>
 
-      <h3 class="block-title" id="superficial-teoria"><span class="num">2</span>Teoria</h3>
-      <div class="grid2">
-        <div class="card">
-          <h4>Equação fundamental</h4>
-          <div class="formula">\[\Delta A = A_0 \cdot \beta \cdot \Delta T \qquad A = A_0\,(1+\beta\,\Delta T)\]</div>
-          <p>\(\beta\) é o coeficiente de dilatação superficial. Para materiais isotrópicos (que dilatam igualmente em todas as direções):</p>
-          <div class="formula">\[\beta = 2\alpha\]</div>
-        </div>
-        <div class="card">
-          <h4>De onde vem o “2”?</h4>
-          <p>Um quadrado de lado \(L_0\) passa a ter lado \(L_0(1+\alpha\Delta T)\). A área fica</p>
-          <div class="formula">\[A = L_0^2(1+\alpha\Delta T)^2 = A_0\,(1 + 2\alpha\Delta T + \alpha^2\Delta T^2)\]</div>
-          <p>Como \(\alpha\Delta T\) é muito pequeno (ex.: \(10^{-3}\)), o termo \(\alpha^2\Delta T^2\) (\(\approx 10^{-6}\)) é desprezível. Sobra \(A \approx A_0(1+2\alpha\Delta T)\).</p>
-        </div>
+      <h3 class="block-title" id="superficial-teoria"><span class="num">2.</span>Teoria</h3>
+      <div class="card">
+        <h4>Equação fundamental</h4>
+        <div class="formula">\[\Delta A = A_0 \cdot \beta \cdot \Delta T\]</div>
+        <p class="lbl">Área final:</p>
+        <div class="formula">\[A = A_0\,(1+\beta\,\Delta T)\]</div>
+        <p class="lbl">Coeficiente superficial (material isotrópico):</p>
+        <div class="formula">\[\beta = 2\alpha\]</div>
       </div>
       <div class="card">
-        <h4>E o furo? Aumenta ou diminui?</h4>
+        <h4>De onde vem o “2”?</h4>
+        <ul><li>Um quadrado de lado \(L_0\) passa a ter lado \(L_0(1+\alpha\Delta T)\).</li><li>A área fica:</li></ul>
+        <div class="formula">\[A = A_0\,(1 + 2\alpha\Delta T + \alpha^2\Delta T^2)\]</div>
+        <ul><li>O termo \(\alpha^2\Delta T^2\) é muito pequeno e é desprezado.</li></ul>
+        <div class="formula">\[A \approx A_0\,(1 + 2\alpha\Delta T)\]</div>
+      </div>
+      <div class="card">
+        <h4>O furo aumenta ou diminui?</h4>
         <div class="grid2">
           <div>
-            <p>Quando uma chapa perfurada é aquecida, <b>o furo aumenta</b> — exatamente na mesma proporção em que aumentaria um pedaço da própria chapa que estivesse ocupando aquele lugar.</p>
-            <p>Pense assim: se recolocássemos o “disco” que foi retirado do furo, ele também seria aquecido e dilataria. Como a chapa dilata de modo uniforme, o espaço para esse disco precisa crescer junto. <b>Tudo se comporta como uma ampliação fotográfica.</b></p>
+            <ul>
+              <li>No aquecimento, o furo <b>aumenta</b>.</li>
+              <li>Ele cresce como se fosse feito do material da chapa.</li>
+              <li>A chapa inteira se amplia por igual, como uma foto ampliada.</li>
+              <li>No resfriamento, o furo diminui.</li>
+            </ul>
             <div class="formula">\[\Delta A_{\text{furo}} = A_{0,\text{furo}} \cdot \beta_{\text{chapa}} \cdot \Delta T\]</div>
           </div>
-          <figure class="fig" data-fig="furo"><figcaption>Aquecida, a chapa “amplia” por igual: o furo também cresce (deformação exagerada).</figcaption></figure>
+          <figure class="fig" data-fig="furo"><figcaption>Deformação exagerada para ficar visível.</figcaption></figure>
         </div>
       </div>
 
-      <h3 class="block-title" id="superficial-pegadinhas"><span class="num">3</span>Pegadinhas frequentes</h3>
-      <div class="callout trap"><b class="t">⚠️ Pegadinha 2 — esquecer o “×2”</b>Se o enunciado dá o coeficiente <b>linear</b> \(\alpha\) e pergunta sobre <b>área</b>, use \(\beta = 2\alpha\) antes de calcular.</div>
-      <div class="callout trap"><b class="t">⚠️ Pegadinha 3 — “o furo diminui”</b>Errado! Com o aquecimento, o furo <b>aumenta</b>. Com o resfriamento, o furo diminui. É assim que se encaixa um anel metálico num eixo: aquece-se o anel.</div>
+      <h3 class="block-title" id="superficial-pegadinhas"><span class="num">3.</span>Pegadinhas frequentes</h3>
+      <div class="callout trap"><b class="t">Pegadinha 2 — esquecer o “×2”</b>
+        <ul><li>Enunciado deu \(\alpha\) e pergunta sobre área? Converta antes:</li></ul>
+        <div class="formula">\[\beta = 2\alpha\]</div>
+      </div>
+      <div class="callout trap"><b class="t">Pegadinha 3 — “o furo diminui”</b>
+        <ul><li>Errado: no aquecimento o furo <b>aumenta</b>.</li><li>Por isso se aquece um anel para encaixá-lo num eixo.</li></ul>
+      </div>
 
-      <h3 class="block-title" id="superficial-exercicios"><span class="num">4</span>Exercícios</h3>
+      <h3 class="block-title" id="superficial-exercicios"><span class="num">4.</span>Exercícios</h3>
       <div class="exercises" data-area="superficial"></div>
     </section>
 
@@ -216,38 +242,50 @@
          ========================================================= -->
     <section class="area" id="area-volumetrica" data-area="volumetrica" aria-labelledby="h-volumetrica">
       <div class="area-head">
-        <div class="eyebrow">Área 3 · 3D</div>
+        <div class="eyebrow">Área 3</div>
         <h2 id="h-volumetrica">Dilatação volumétrica</h2>
-        <p>Blocos, esferas e recipientes: altura, largura e comprimento são todos relevantes.</p>
-        <div class="steps-nav"><a href="#volumetrica/sim">① Simulador</a><a href="#volumetrica/teoria">② Teoria</a><a href="#volumetrica/pegadinhas">③ Pegadinhas</a><a href="#volumetrica/exercicios">④ Exercícios</a></div>
+        <ul><li>Usada quando as três dimensões importam: blocos, esferas, recipientes.</li></ul>
+        <div class="steps-nav"><a href="#volumetrica/sim">1. Simulador</a><a href="#volumetrica/teoria">2. Teoria</a><a href="#volumetrica/pegadinhas">3. Pegadinhas</a><a href="#volumetrica/exercicios">4. Exercícios</a></div>
       </div>
 
-      <h3 class="block-title" id="volumetrica-sim"><span class="num">1</span>Simulador: bloco cúbico e densidade</h3>
+      <h3 class="block-title" id="volumetrica-sim"><span class="num">1.</span>Simulador: bloco cúbico e densidade</h3>
       <div class="sim" data-sim="volumetrica"></div>
 
-      <h3 class="block-title" id="volumetrica-teoria"><span class="num">2</span>Teoria</h3>
+      <h3 class="block-title" id="volumetrica-teoria"><span class="num">2.</span>Teoria</h3>
       <div class="grid2">
         <div class="card">
           <h4>Equação fundamental</h4>
-          <div class="formula">\[\Delta V = V_0 \cdot \gamma \cdot \Delta T \qquad V = V_0\,(1+\gamma\,\Delta T)\]</div>
-          <p>\(\gamma\) é o coeficiente de dilatação volumétrica. Para materiais isotrópicos:</p>
+          <div class="formula">\[\Delta V = V_0 \cdot \gamma \cdot \Delta T\]</div>
+          <p class="lbl">Volume final:</p>
+          <div class="formula">\[V = V_0\,(1+\gamma\,\Delta T)\]</div>
+          <p class="lbl">Coeficiente volumétrico:</p>
           <div class="formula">\[\gamma = 3\alpha\]</div>
-          <p>O raciocínio é o mesmo da área: \((1+\alpha\Delta T)^3 \approx 1 + 3\alpha\Delta T\).</p>
         </div>
         <div class="card">
           <h4>Dilatação e densidade</h4>
-          <p>A densidade é \(d = \dfrac{m}{V}\). No aquecimento a <b>massa não muda</b>, mas o volume aumenta — logo a densidade <b>diminui</b>:</p>
+          <div class="formula">\[d = \frac{m}{V}\]</div>
+          <ul>
+            <li>No aquecimento, a massa <b>não muda</b>.</li>
+            <li>O volume aumenta.</li>
+            <li>Logo, a densidade <b>diminui</b>.</li>
+          </ul>
           <div class="formula">\[d = \frac{d_0}{1+\gamma\,\Delta T}\]</div>
-          <p>Densidade e volume são inversamente proporcionais (com massa constante).</p>
         </div>
       </div>
 
-      <h3 class="block-title" id="volumetrica-pegadinhas"><span class="num">3</span>Pegadinhas frequentes</h3>
-      <div class="callout trap"><b class="t">⚠️ Pegadinha 2 — esquecer o “×3”</b>Coeficiente linear dado e pergunta sobre volume? Use \(\gamma = 3\alpha\).</div>
-      <div class="callout trap"><b class="t">⚠️ Corpos ocos</b>Uma esfera oca (ou o interior de uma garrafa) dilata como se fosse maciça, feita do material da casca — igual ao furo da chapa.</div>
-      <div class="callout trap"><b class="t">⚠️ Densidade</b>A densidade <b>não</b> é multiplicada por \((1+\gamma\Delta T)\): ela é <b>dividida</b>.</div>
+      <h3 class="block-title" id="volumetrica-pegadinhas"><span class="num">3.</span>Pegadinhas frequentes</h3>
+      <div class="callout trap"><b class="t">Pegadinha 2 — esquecer o “×3”</b>
+        <ul><li>Enunciado deu \(\alpha\) e pergunta sobre volume? Converta antes:</li></ul>
+        <div class="formula">\[\gamma = 3\alpha\]</div>
+      </div>
+      <div class="callout trap"><b class="t">Corpos ocos</b>
+        <ul><li>Uma cavidade dilata como se fosse feita do material da casca.</li></ul>
+      </div>
+      <div class="callout trap"><b class="t">Densidade</b>
+        <ul><li>A densidade é <b>dividida</b> por \((1+\gamma\Delta T)\), não multiplicada.</li></ul>
+      </div>
 
-      <h3 class="block-title" id="volumetrica-exercicios"><span class="num">4</span>Exercícios</h3>
+      <h3 class="block-title" id="volumetrica-exercicios"><span class="num">4.</span>Exercícios</h3>
       <div class="exercises" data-area="volumetrica"></div>
     </section>
 
@@ -256,42 +294,58 @@
          ========================================================= -->
     <section class="area" id="area-liquidos" data-area="liquidos" aria-labelledby="h-liquidos">
       <div class="area-head">
-        <div class="eyebrow">Área 4 · Líquidos</div>
+        <div class="eyebrow">Área 4</div>
         <h2 id="h-liquidos">Dilatação dos líquidos: real e aparente</h2>
-        <p>Líquidos precisam de um recipiente — e o recipiente também dilata.</p>
-        <div class="steps-nav"><a href="#liquidos/sim">① Simulador</a><a href="#liquidos/teoria">② Teoria</a><a href="#liquidos/pegadinhas">③ Pegadinhas</a><a href="#liquidos/exercicios">④ Exercícios</a></div>
+        <ul><li>O líquido precisa de um recipiente, e o recipiente também dilata.</li></ul>
+        <div class="steps-nav"><a href="#liquidos/sim">1. Simulador</a><a href="#liquidos/teoria">2. Teoria</a><a href="#liquidos/pegadinhas">3. Pegadinhas</a><a href="#liquidos/exercicios">4. Exercícios</a></div>
       </div>
 
-      <h3 class="block-title" id="liquidos-sim"><span class="num">1</span>Simulador: frasco cheio que transborda</h3>
+      <h3 class="block-title" id="liquidos-sim"><span class="num">1.</span>Simulador: frasco cheio que transborda</h3>
       <div class="sim" data-sim="liquidos"></div>
 
-      <h3 class="block-title" id="liquidos-teoria"><span class="num">2</span>Teoria</h3>
+      <h3 class="block-title" id="liquidos-teoria"><span class="num">2.</span>Teoria</h3>
       <div class="grid2">
         <div class="card">
           <h4>Real = recipiente + aparente</h4>
-          <p>Em geral \(\gamma_{\text{líquido}} &gt; \gamma_{\text{recipiente}}\). Ao aquecer um recipiente <b>totalmente cheio</b>, os dois dilatam, mas o líquido dilata mais e <b>transborda</b>.</p>
-          <div class="formula">\[\Delta V_{\text{real}} = \Delta V_{\text{recipiente}} + \Delta V_{\text{aparente}}\]</div>
-          <div class="formula">\[\gamma_{\text{real}} = \gamma_{\text{recipiente}} + \gamma_{\text{aparente}}\]</div>
-          <p>O volume que transborda é a <b>dilatação aparente</b>: \(\Delta V_{\text{ap}} = V_0\,\gamma_{\text{ap}}\,\Delta T\).</p>
+          <ul>
+            <li>Em geral, o líquido dilata mais que o recipiente.</li>
+            <li>Recipiente cheio + aquecimento → o líquido <b>transborda</b>.</li>
+          </ul>
+          <div class="formula">\[\Delta V_{\text{real}} = \Delta V_{\text{rec}} + \Delta V_{\text{ap}}\]</div>
+          <div class="formula">\[\gamma_{\text{real}} = \gamma_{\text{rec}} + \gamma_{\text{ap}}\]</div>
+          <p class="lbl">Volume que transborda (aparente):</p>
+          <div class="formula">\[\Delta V_{\text{ap}} = V_0 \cdot \gamma_{\text{ap}} \cdot \Delta T\]</div>
         </div>
-        <figure class="fig" data-fig="realAparente"><figcaption>O líquido ocupa o espaço extra do frasco dilatado e o restante transborda.</figcaption></figure>
+        <figure class="fig" data-fig="realAparente"><figcaption>O que cai no béquer é só a parte aparente.</figcaption></figure>
       </div>
       <div class="grid2">
         <div class="card">
           <h4>Densidade dos líquidos</h4>
-          <p>Como nos sólidos, \(d = m/V\): aquecido, o líquido fica <b>menos denso</b>. É por isso que 1 litro de combustível quente tem menos massa (menos “combustível de verdade”) que 1 litro frio.</p>
+          <ul>
+            <li>Líquido aquecido → volume maior → densidade menor.</li>
+            <li>1 litro de combustível quente tem menos massa que 1 litro frio.</li>
+          </ul>
         </div>
         <div class="card">
           <h4>Comportamento anômalo da água</h4>
-          <p>Entre \(0\,{}^\circ\text{C}\) e \(4\,{}^\circ\text{C}\) a água <b>contrai</b> ao ser aquecida. Sua densidade é máxima a \(4\,{}^\circ\text{C}\). Por isso lagos congelam de cima para baixo: a água a \(4\,{}^\circ\text{C}\), mais densa, fica no fundo e a vida aquática sobrevive sob o gelo.</p>
+          <ul>
+            <li>Entre \(0\,{}^\circ\text{C}\) e \(4\,{}^\circ\text{C}\), a água <b>contrai</b> ao ser aquecida.</li>
+            <li>Densidade máxima: \(4\,{}^\circ\text{C}\).</li>
+            <li>Consequência: lagos congelam de cima para baixo.</li>
+          </ul>
         </div>
       </div>
 
-      <h3 class="block-title" id="liquidos-pegadinhas"><span class="num">3</span>Pegadinhas frequentes</h3>
-      <div class="callout trap"><b class="t">⚠️ O que transbordou não é a dilatação do líquido</b>O volume extravasado é só a parte <b>aparente</b>. A dilatação real é maior: soma-se a dilatação do recipiente.</div>
-      <div class="callout trap"><b class="t">⚠️ Recipiente de vidro com \(\alpha\)</b>Se o enunciado dá o \(\alpha\) do vidro, o recipiente dilata em volume com \(\gamma = 3\alpha\).</div>
+      <h3 class="block-title" id="liquidos-pegadinhas"><span class="num">3.</span>Pegadinhas frequentes</h3>
+      <div class="callout trap"><b class="t">O que transbordou não é a dilatação real</b>
+        <ul><li>O volume extravasado é só a parte <b>aparente</b>.</li><li>A dilatação real é maior: some a do recipiente.</li></ul>
+      </div>
+      <div class="callout trap"><b class="t">Recipiente com \(\alpha\) dado</b>
+        <ul><li>O recipiente dilata em volume. Use:</li></ul>
+        <div class="formula">\[\gamma_{\text{rec}} = 3\alpha\]</div>
+      </div>
 
-      <h3 class="block-title" id="liquidos-exercicios"><span class="num">4</span>Exercícios</h3>
+      <h3 class="block-title" id="liquidos-exercicios"><span class="num">4.</span>Exercícios</h3>
       <div class="exercises" data-area="liquidos"></div>
     </section>
 
@@ -300,59 +354,80 @@
          ========================================================= -->
     <section class="area" id="area-aplicacoes" data-area="aplicacoes" aria-labelledby="h-aplicacoes">
       <div class="area-head">
-        <div class="eyebrow">Área 5 · Engenharia</div>
-        <h2 id="h-aplicacoes">Lâmina bimetálica e aplicações no cotidiano</h2>
-        <p>Termostatos, disjuntores, trilhos, pontes, pisos e redes elétricas.</p>
-        <div class="steps-nav"><a href="#aplicacoes/sim">① Simulador</a><a href="#aplicacoes/teoria">② Teoria</a><a href="#aplicacoes/exercicios">③ Exercícios</a></div>
+        <div class="eyebrow">Área 5</div>
+        <h2 id="h-aplicacoes">Lâmina bimetálica e aplicações</h2>
+        <ul><li>Termostatos, disjuntores, trilhos, pontes, pisos e redes elétricas.</li></ul>
+        <div class="steps-nav"><a href="#aplicacoes/sim">1. Simulador</a><a href="#aplicacoes/teoria">2. Teoria</a><a href="#aplicacoes/exercicios">3. Exercícios</a></div>
       </div>
 
-      <h3 class="block-title" id="aplicacoes-sim"><span class="num">1</span>Simulador: chave elétrica com lâmina bimetálica</h3>
+      <h3 class="block-title" id="aplicacoes-sim"><span class="num">1.</span>Simulador: chave elétrica com lâmina bimetálica</h3>
       <div class="sim" data-sim="bimetal"></div>
 
-      <h3 class="block-title" id="aplicacoes-teoria"><span class="num">2</span>Teoria</h3>
+      <h3 class="block-title" id="aplicacoes-teoria"><span class="num">2.</span>Teoria</h3>
       <div class="card">
         <h4>Lâmina bimetálica</h4>
         <div class="grid2">
           <div>
-            <p>Duas tiras de metais diferentes (ex.: alumínio e cobre) firmemente soldadas. Como \(\alpha_{\text{Al}} &gt; \alpha_{\text{Cu}}\):</p>
             <ul>
-              <li><b>Aquecida:</b> o alumínio dilata mais e fica do lado <b>externo</b> da curva → a lâmina curva-se <b>para o lado do cobre</b> (menor \(\alpha\) por dentro).</li>
-              <li><b>Resfriada:</b> o alumínio contrai mais e fica do lado <b>interno</b> → a lâmina curva-se <b>para o lado do alumínio</b>.</li>
+              <li>Duas tiras de metais diferentes, soldadas.</li>
+              <li>Exemplo: alumínio e cobre, com \(\alpha_{\text{Al}} &gt; \alpha_{\text{Cu}}\).</li>
             </ul>
-            <p>Essa flexão abre ou fecha contatos elétricos em <b>termostatos</b>, <b>ferros de passar</b>, <b>pisca-piscas</b> e <b>disjuntores térmicos</b>.</p>
+            <p class="lbl">Aquecida:</p>
+            <ul><li>O alumínio dilata mais e fica do lado de <b>fora</b> da curva.</li><li>A lâmina curva-se para o lado do <b>cobre</b>.</li></ul>
+            <p class="lbl">Resfriada:</p>
+            <ul><li>O alumínio contrai mais e fica do lado de <b>dentro</b>.</li><li>A lâmina curva-se para o lado do <b>alumínio</b>.</li></ul>
+            <p class="lbl">Usos:</p>
+            <ul><li>Termostatos, ferros de passar, pisca-piscas, disjuntores.</li></ul>
           </div>
-          <figure class="fig" data-fig="bimetal"><figcaption>Regra prática: quem tem <b>maior α</b> fica do lado de <b>fora</b> da curva no aquecimento.</figcaption></figure>
+          <figure class="fig" data-fig="bimetal"><figcaption>Maior \(\alpha\) fica do lado de fora da curva no aquecimento.</figcaption></figure>
         </div>
       </div>
       <div class="grid2">
         <div class="card">
-          <h4>🔌 Redes de alta tensão</h4>
-          <p>Os fios são instalados com uma folga (a “barriguinha”). No frio eles contraem e ficam esticados; sem a folga, a tração poderia romper os cabos ou derrubar as torres.</p>
+          <h4>Redes de alta tensão</h4>
+          <ul>
+            <li>Os fios são instalados com folga (“barriga”).</li>
+            <li>No frio, eles contraem e ficam esticados.</li>
+            <li>Sem folga, poderiam romper ou derrubar as torres.</li>
+          </ul>
           <figure class="fig" data-fig="fios"></figure>
         </div>
         <div class="card">
-          <h4>🛤️ Juntas de dilatação</h4>
-          <p>Trilhos de aço e placas de concreto de pontes e viadutos são separados por pequenos espaços. No calor intenso, essas juntas absorvem a dilatação e evitam que a via entorte (flambagem) ou rache.</p>
+          <h4>Juntas de dilatação</h4>
+          <ul>
+            <li>Espaços entre trilhos e entre placas de pontes.</li>
+            <li>No calor, absorvem a dilatação.</li>
+            <li>Evitam que a via entorte ou rache.</li>
+          </ul>
           <figure class="fig" data-fig="trilhos"></figure>
         </div>
         <div class="card">
-          <h4>🧱 Pisos e porcelanatos</h4>
-          <p>Placas assentadas sem rejunte adequado se comprimem umas contra as outras ao dilatar e podem trincar, estufar ou se soltar do contrapiso — há vários casos noticiados de pisos que “estouraram” em dias quentes.</p>
+          <h4>Pisos e porcelanatos</h4>
+          <ul>
+            <li>Placas sem rejunte adequado se empurram ao dilatar.</li>
+            <li>Resultado: trincas, piso estufado ou solto.</li>
+          </ul>
         </div>
         <div class="card">
-          <h4>🫙 Tampa presa no pote</h4>
-          <p>Passar água quente na tampa metálica ajuda a abrir o pote de vidro: o metal tem \(\alpha\) maior que o vidro, então a tampa (e seu “furo”) aumenta mais que a boca do pote.</p>
+          <h4>Tampa presa no pote</h4>
+          <ul>
+            <li>Água quente na tampa metálica ajuda a abrir.</li>
+            <li>\(\alpha_{\text{metal}} &gt; \alpha_{\text{vidro}}\): a tampa aumenta mais que a boca do pote.</li>
+          </ul>
         </div>
       </div>
 
-      <h3 class="block-title" id="aplicacoes-exercicios"><span class="num">3</span>Exercícios</h3>
+      <h3 class="block-title" id="aplicacoes-exercicios"><span class="num">3.</span>Exercícios</h3>
       <div class="exercises" data-area="aplicacoes"></div>
     </section>
 
     <footer>
-      Material de estudo de Física — Dilatação Térmica. Os simuladores usam modelos simplificados e, quando indicado, <b>exageram visualmente</b> a deformação para que ela fique visível; os números exibidos são os valores reais calculados.
-      Questões marcadas “estilo ENEM/FUVEST/UFMG” são adaptações no formato desses exames.
-      Fórmulas renderizadas com <a href="https://katex.org" rel="noopener">KaTeX</a> (licença MIT).
+      <ul>
+        <li>Os simuladores usam modelos simplificados.</li>
+        <li>Quando indicado, a deformação é exagerada no desenho; os números mostrados são os reais.</li>
+        <li>Questões “estilo ENEM/FUVEST/UFMG” são adaptações no formato desses exames.</li>
+        <li>Fórmulas renderizadas com <a href="https://katex.org" rel="noopener">KaTeX</a> (licença MIT).</li>
+      </ul>
     </footer>
   </main>
 </div>

@@ -10,6 +10,8 @@
   const tn = (x, d = 2) => nf(x, d).replace(',', '#').replace(/\./g, '\\,').replace('#', '{,}');
   const sgn = (x, d) => (x > 0 ? '+' : x < 0 ? '−' : '') + nf(Math.abs(x), d);
   const tsg = (x, d) => (x < 0 ? '(-' + tn(-x, d) + ')' : tn(x, d));
+  // lista de passos: texto à esquerda, fórmula centralizada na linha de baixo
+  const steps = list => `<ol>${list.map(([t, f]) => `<li><div class="st">${t}</div>${f ? `<div class="eq">\\[${f}\\]</div>` : ''}</li>`).join('')}</ol>`;
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   const lerp = (a, b, t) => a + (b - a) * t;
   const ABS_ZERO = -273.15;
@@ -101,7 +103,7 @@
   function makeSim(root, cfg){
     const sim = { root, cfg, state: {}, ctrls: {}, dirty: true, visible: false, t: 0 };
     root.innerHTML = `
-      <div class="sim-head"><b>${cfg.title}</b><span class="badge">Simulador interativo</span></div>
+      <div class="sim-head"><b>${cfg.title}</b></div>
       <div class="sim-body">
         <div class="stage"><canvas role="img" aria-label="${cfg.aria || cfg.title}"></canvas></div>
         <div class="panel"></div>
@@ -287,9 +289,9 @@
           { l: 'Situação', v: s.T > 20 ? 'Dilatação' : s.T < 20 ? 'Contração' : 'Referência', cls: s.T > 20 ? 'hot' : s.T < 20 ? 'cold' : '' }
         ],
         calc: s.T <= -273
-          ? `<p><b>Zero absoluto:</b> no modelo clássico a agitação térmica é mínima. Nenhum corpo pode ser resfriado abaixo de \\(0\\,\\text{K}\\).</p>`
-          : `<p>${s.T > 20 ? '🔥 <b>Aquecimento:</b> as partículas recebem energia, vibram com <b>maior amplitude</b> e passam a ocupar mais espaço em média — o corpo <b>dilata</b>.' : s.T < 20 ? '❄️ <b>Resfriamento:</b> as partículas perdem energia, vibram menos e ficam, em média, mais próximas — o corpo <b>contrai</b>.' : 'Temperatura de referência (20 °C). Mexa no controle para aquecer ou resfriar.'}</p>
-             <p style="font-size:13px;color:var(--text-muted)">A energia cinética média das partículas é proporcional à temperatura absoluta: \\(E_c \\propto T\\,(\\text{K})\\). Por isso a amplitude da vibração cresce com \\(\\sqrt{T}\\).</p>`
+          ? `<ul><li><b>Zero absoluto:</b> agitação térmica mínima.</li><li>Nenhum corpo pode ser resfriado abaixo de \\(0\\,\\text{K}\\).</li></ul>`
+          : `<ul>${s.T > 20 ? '<li><b>Aquecimento:</b> as partículas recebem energia.</li><li>Vibram com maior amplitude.</li><li>Ficam, em média, mais afastadas: o corpo <b>dilata</b>.</li>' : s.T < 20 ? '<li><b>Resfriamento:</b> as partículas perdem energia.</li><li>Vibram menos.</li><li>Ficam, em média, mais próximas: o corpo <b>contrai</b>.</li>' : '<li>Temperatura de referência: 20 °C.</li><li>Mexa no controle para aquecer ou resfriar.</li>'}</ul>
+             <p class="st">Energia cinética média das partículas:</p><div class="eq">\\[E_c \\propto T\\,(\\text{K})\\]</div>`
       };
     },
     note: 'Modelo qualitativo: o afastamento entre as partículas foi exagerado para ficar visível. Em sólidos reais a variação é de milésimos.'
@@ -310,9 +312,9 @@
         validate: v => 20 + v < ABS_ZERO ? 'A temperatura final ficaria abaixo do zero absoluto.' : '' },
       { type: 'select', id: 'mat', label: 'Material', value: 'aluminio', options: matOpts(['aluminio', 'cobre', 'ferro', 'vidro']) },
       { type: 'buttons', buttons: [
-        { label: '🔥 +50 °C', cls: 'primary', onClick: sim => sim.ctrls.dT.set(clamp(sim.state.dT + 50, -100, 300)) },
-        { label: '❄️ −50 °C', cls: 'cold', onClick: sim => sim.ctrls.dT.set(clamp(sim.state.dT - 50, -100, 300)) },
-        { label: '↺ Zerar ΔT', onClick: sim => sim.ctrls.dT.set(0) } ] }
+        { label: 'Aquecer +50 °C', cls: 'primary', onClick: sim => sim.ctrls.dT.set(clamp(sim.state.dT + 50, -100, 300)) },
+        { label: 'Resfriar −50 °C', cls: 'cold', onClick: sim => sim.ctrls.dT.set(clamp(sim.state.dT - 50, -100, 300)) },
+        { label: 'Zerar ΔT', onClick: sim => sim.ctrls.dT.set(0) } ] }
     ],
     init: () => ({ dTa: 0 }),
     step: (s, dt) => { s.dTa = ease(s.dTa, s.dT, dt, 4); return Math.abs(s.dTa - s.dT) > .01; },
@@ -395,12 +397,12 @@
           { l: 'ΔL', v: `${sgn(dL * 1000, 2)} mm`, cls: s.dT >= 0 ? 'hot' : 'cold' },
           { l: 'L final', v: `${nf(L, 5)} m`, cls: 'ok' }
         ],
-        calc: `<ol>
-          <li>Equação: \\(\\Delta L = L_0 \\cdot \\alpha \\cdot \\Delta T\\)</li>
-          <li>Substituindo: \\(\\Delta L = ${tn(s.L0, 1)} \\cdot (${tn(a, 0)} \\times 10^{-6}) \\cdot ${tsg(s.dT, 0)}\\)</li>
-          <li>\\(\\Delta L = ${tn(dL, 6)}\\ \\text{m} = ${tn(dL * 1000, 2)}\\ \\text{mm}\\) ${s.dT < 0 ? '(negativo: <b>contração</b>)' : s.dT > 0 ? '(positivo: <b>dilatação</b>)' : ''}</li>
-          <li>Comprimento final: \\(L = L_0 + \\Delta L = ${tn(s.L0, 1)} + ${tsg(dL, 6)} = ${tn(L, 6)}\\ \\text{m}\\)</li>
-        </ol>`
+        calc: steps([
+          ['Equação:', `\\Delta L = L_0 \\cdot \\alpha \\cdot \\Delta T`],
+          ['Substituindo:', `\\Delta L = ${tn(s.L0, 1)} \\cdot (${tn(a, 0)} \\times 10^{-6}) \\cdot ${tsg(s.dT, 0)}`],
+          [`Resultado${s.dT < 0 ? ' (negativo: contração)' : s.dT > 0 ? ' (positivo: dilatação)' : ''}:`, `\\Delta L = ${tn(dL, 6)}\\ \\text{m} = ${tn(dL * 1000, 2)}\\ \\text{mm}`],
+          ['Comprimento final:', `L = L_0 + \\Delta L = ${tn(s.L0, 1)} + ${tsg(dL, 6)} = ${tn(L, 6)}\\ \\text{m}`]
+        ])
       };
     },
     note: 'A barra é desenhada em escala real sobre a régua — por isso a dilatação quase não aparece. A lente de zoom amplia a extremidade direita da barra.'
@@ -470,12 +472,16 @@
           { l: 'ΔA do furo', v: `${sgn(dAf, 3)} cm²`, cls: s.dT >= 0 ? 'hot' : 'cold' },
           { l: 'Variação relativa (ambos)', v: `${sgn(pct, 3)} %`, cls: 'ok' }
         ],
-        calc: `<ol>
-          <li>Coeficiente superficial: \\(\\beta = 2\\alpha = 2 \\cdot ${tn(m.a, 0)}\\times10^{-6} = ${tn(b, 0)}\\times10^{-6}\\,{}^\\circ\\text{C}^{-1}\\)</li>
-          <li>Chapa: \\(A_0 = ${tn(s.a0, 0)}^2 = ${tn(A0, 0)}\\ \\text{cm}^2 \\Rightarrow \\Delta A = ${tn(A0, 0)} \\cdot ${tn(b, 0)}\\times10^{-6} \\cdot ${tsg(s.dT, 0)} = ${tn(dA, 3)}\\ \\text{cm}^2\\)</li>
-          ${s.D > 0 ? `<li>Furo: \\(A_{0,\\text{furo}} = \\pi \\cdot ${tn(s.D / 2, 1)}^2 \\approx ${tn(Af0, 2)}\\ \\text{cm}^2 \\Rightarrow \\Delta A_{\\text{furo}} = ${tn(Af0, 2)} \\cdot ${tn(b, 0)}\\times10^{-6} \\cdot ${tsg(s.dT, 0)} = ${tn(dAf, 4)}\\ \\text{cm}^2\\)</li>
-          <li>O furo ${s.dT > 0 ? '<b>aumenta</b>' : s.dT < 0 ? '<b>diminui</b>' : 'não muda'} na <b>mesma porcentagem</b> da chapa: \\(\\beta\\,\\Delta T = ${tn(pct, 3)}\\,\\%\\).</li>` : '<li>Coloque um furo (D₀ &gt; 0) para comparar.</li>'}
-        </ol>`
+        calc: steps([
+          ['Coeficiente superficial:', `\\beta = 2\\alpha = 2 \\cdot ${tn(m.a, 0)}\\times10^{-6} = ${tn(b, 0)}\\times10^{-6}\\,{}^\\circ\\text{C}^{-1}`],
+          ['Área inicial da chapa:', `A_0 = ${tn(s.a0, 0)}^2 = ${tn(A0, 0)}\\ \\text{cm}^2`],
+          ['Variação da área da chapa:', `\\Delta A = ${tn(A0, 0)} \\cdot ${tn(b, 0)}\\times10^{-6} \\cdot ${tsg(s.dT, 0)} = ${tn(dA, 3)}\\ \\text{cm}^2`],
+          ...(s.D > 0 ? [
+            ['Área inicial do furo:', `A_{0,\\text{furo}} = \\pi \\cdot ${tn(s.D / 2, 1)}^2 \\approx ${tn(Af0, 2)}\\ \\text{cm}^2`],
+            ['Variação da área do furo:', `\\Delta A_{\\text{furo}} = ${tn(Af0, 2)} \\cdot ${tn(b, 0)}\\times10^{-6} \\cdot ${tsg(s.dT, 0)} = ${tn(dAf, 4)}\\ \\text{cm}^2`],
+            [`O furo ${s.dT > 0 ? '<b>aumenta</b>' : s.dT < 0 ? '<b>diminui</b>' : 'não muda'} na mesma porcentagem da chapa:`, `\\beta\\,\\Delta T = ${tn(pct, 3)}\\,\\%`]
+          ] : [['Coloque um furo (D₀ &gt; 0) para comparar.', '']])
+        ])
       };
     },
     note: 'Observe que o furo nunca “encolhe” no aquecimento: tudo se amplia como numa foto ampliada.'
@@ -547,12 +553,12 @@
           { l: 'ΔV', v: `${sgn(dV, 3)} cm³`, cls: s.dT >= 0 ? 'hot' : 'cold' },
           { l: 'Densidade final', v: `${nf(d1, 4)} g/cm³`, cls: 'ok' }
         ],
-        calc: `<ol>
-          <li>\\(\\gamma = 3\\alpha = 3 \\cdot ${tn(m.a, m.a % 1 ? 1 : 0)}\\times10^{-6} = ${tn(g, g % 1 ? 1 : 0)}\\times10^{-6}\\,{}^\\circ\\text{C}^{-1}\\)</li>
-          <li>\\(V_0 = a_0^3 = ${tn(s.a0, 0)}^3 = ${tn(V0, 0)}\\ \\text{cm}^3\\)</li>
-          <li>\\(\\Delta V = V_0\\,\\gamma\\,\\Delta T = ${tn(V0, 0)} \\cdot ${tn(g, g % 1 ? 1 : 0)}\\times10^{-6} \\cdot ${tsg(s.dT, 0)} = ${tn(dV, 3)}\\ \\text{cm}^3\\)</li>
-          <li>Massa constante: \\(d = \\dfrac{d_0}{1+\\gamma\\Delta T} = \\dfrac{${tn(m.d, 2)}}{${tn(1 + g * 1e-6 * s.dT, 5)}} \\approx ${tn(d1, 4)}\\ \\text{g/cm}^3\\) — ${s.dT > 0 ? 'a densidade <b>diminui</b>' : s.dT < 0 ? 'a densidade <b>aumenta</b>' : 'sem mudança'}.</li>
-        </ol>`
+        calc: steps([
+          ['Coeficiente volumétrico:', `\\gamma = 3\\alpha = 3 \\cdot ${tn(m.a, m.a % 1 ? 1 : 0)}\\times10^{-6} = ${tn(g, g % 1 ? 1 : 0)}\\times10^{-6}\\,{}^\\circ\\text{C}^{-1}`],
+          ['Volume inicial:', `V_0 = a_0^3 = ${tn(s.a0, 0)}^3 = ${tn(V0, 0)}\\ \\text{cm}^3`],
+          ['Variação de volume:', `\\Delta V = ${tn(V0, 0)} \\cdot ${tn(g, g % 1 ? 1 : 0)}\\times10^{-6} \\cdot ${tsg(s.dT, 0)} = ${tn(dV, 3)}\\ \\text{cm}^3`],
+          [`Densidade (massa constante) — ${s.dT > 0 ? 'diminui' : s.dT < 0 ? 'aumenta' : 'não muda'}:`, `d = \\dfrac{d_0}{1+\\gamma\\Delta T} = \\dfrac{${tn(m.d, 2)}}{${tn(1 + g * 1e-6 * s.dT, 5)}} \\approx ${tn(d1, 4)}\\ \\text{g/cm}^3`]
+        ])
       };
     }
   };
@@ -582,8 +588,8 @@
       { type: 'select', id: 'liq', label: 'Líquido', value: 'alcool', options: Object.keys(LIQ).map(k => ({ v: k, t: `${LIQ[k].nome} · γ ≈ ${LIQ[k].g}×10⁻⁶` })) },
       { type: 'select', id: 'fr', label: 'Frasco', value: 'vidro', options: Object.keys(FRASCO).map(k => ({ v: k, t: `${FRASCO[k].nome} · γ ≈ ${nf(FRASCO[k].g, FRASCO[k].g % 1 ? 1 : 0)}×10⁻⁶` })) },
       { type: 'buttons', buttons: [
-        { id: 'fire', toggle: true, value: false, cls: '', labels: ['🔥 Ligar chama', '⏹ Desligar chama'] },
-        { label: '↺ Reiniciar (20 °C)', onClick: sim => { sim.state.fire = false; sim.ctrls.fire.set(false); sim.ctrls.T.set(20); } } ] }
+        { id: 'fire', toggle: true, value: false, cls: '', labels: ['Ligar chama', 'Desligar chama'] },
+        { label: 'Reiniciar (20 °C)', onClick: sim => { sim.state.fire = false; sim.ctrls.fire.set(false); sim.ctrls.T.set(20); } } ] }
     ],
     step(s, dt, sim){
       if (s.fire){
@@ -669,11 +675,12 @@
           { l: 'ΔV aparente (transbordou)', v: `${nf(dVa, 2)} cm³`, cls: 'ok' },
           { l: 'ΔV real do líquido', v: `${nf(dVr, 2)} cm³`, cls: 'hot' }
         ],
-        calc: `<ol>
-          <li>Real: \\(\\Delta V_{\\text{real}} = V_0\\,\\gamma_{\\text{líq}}\\,\\Delta T = 1000 \\cdot ${tn(L.g, 0)}\\times10^{-6} \\cdot ${tn(dT, 0)} = ${tn(dVr, 2)}\\ \\text{cm}^3\\)</li>
-          <li>Frasco: \\(\\Delta V_{\\text{rec}} = 1000 \\cdot ${tn(Fr.g, 1)}\\times10^{-6} \\cdot ${tn(dT, 0)} = ${tn(dVf, 2)}\\ \\text{cm}^3\\)</li>
-          <li>Aparente: \\(\\gamma_{\\text{ap}} = \\gamma_{\\text{real}} - \\gamma_{\\text{rec}} = ${tn(gap, 1)}\\times10^{-6}\\,{}^\\circ\\text{C}^{-1} \\Rightarrow \\Delta V_{\\text{ap}} = ${tn(dVa, 2)}\\ \\text{cm}^3\\) (o que cai no béquer)</li>
-        </ol>`
+        calc: steps([
+          ['Dilatação real do líquido:', `\\Delta V_{\\text{real}} = V_0\\,\\gamma_{\\text{líq}}\\,\\Delta T = 1000 \\cdot ${tn(L.g, 0)}\\times10^{-6} \\cdot ${tn(dT, 0)} = ${tn(dVr, 2)}\\ \\text{cm}^3`],
+          ['Dilatação do frasco:', `\\Delta V_{\\text{rec}} = 1000 \\cdot ${tn(Fr.g, 1)}\\times10^{-6} \\cdot ${tn(dT, 0)} = ${tn(dVf, 2)}\\ \\text{cm}^3`],
+          ['Coeficiente aparente:', `\\gamma_{\\text{ap}} = \\gamma_{\\text{real}} - \\gamma_{\\text{rec}} = ${tn(gap, 1)}\\times10^{-6}\\,{}^\\circ\\text{C}^{-1}`],
+          ['Dilatação aparente (o que cai no béquer):', `\\Delta V_{\\text{ap}} = \\Delta V_{\\text{real}} - \\Delta V_{\\text{rec}} = ${tn(dVa, 2)}\\ \\text{cm}^3`]
+        ])
       };
     },
     note: 'O contorno do frasco é ampliado 20× para que sua dilatação apareça. Para a água, usou-se γ médio entre 20 °C e 100 °C (na verdade γ da água varia com a temperatura).'
@@ -694,7 +701,7 @@
         hint: 'A lâmina foi soldada reta a 20 °C.' },
       { type: 'range', id: 'gap', label: 'Curso da mola do contato', min: .5, max: 5, step: .1, value: 2, unit: 'mm',
         hint: 'Quanto a ponta pode subir antes de perder o contato.' },
-      { type: 'buttons', buttons: [ { id: 'fire', toggle: true, value: false, labels: ['🔥 Ligar chama', '⏹ Desligar chama'] } ] },
+      { type: 'buttons', buttons: [ { id: 'fire', toggle: true, value: false, labels: ['Ligar chama', 'Desligar chama'] } ] },
       { type: 'toggle', id: 'amb', label: 'Trocar calor com o ambiente (esfria até 20 °C)', value: true }
     ],
     step(s, dt, sim){
@@ -792,10 +799,11 @@
           { l: 'Desarma ao aquecer em', v: trip, cls: open ? 'hot' : 'ok' }
         ],
         calc: aT === aB
-          ? `<p>Os dois metais são iguais: dilatam igualmente e a lâmina <b>não curva</b>. Uma lâmina bimetálica precisa de metais com coeficientes <b>diferentes</b>.</p>`
-          : `<p>${s.T === 20 ? 'A 20 °C a lâmina está reta (foi soldada assim).' : `A lâmina curva-se ${lado}.`}
-              ${s.T > 20 ? `No aquecimento, o <b>${maior.toLowerCase()}</b> (maior \\(\\alpha\\)) dilata mais e fica do lado <b>de fora</b> da curva.` : s.T < 20 ? `No resfriamento, o <b>${maior.toLowerCase()}</b> (maior \\(\\alpha\\)) contrai mais e fica do lado <b>de dentro</b> da curva.` : ''}</p>
-             <p style="font-size:13px;color:var(--text-muted)">Modelo (lâmina de 10 cm, camadas de 0,5 mm iguais): curvatura \\(\\kappa \\approx \\dfrac{3\\,(\\alpha_1-\\alpha_2)\\,\\Delta T}{2h}\\); a ponta desloca \\(\\approx \\kappa L^2/2\\). O circuito abre quando a ponta sobe mais que o curso da mola (${nf(s.gap, 1)} mm).</p>`
+          ? `<ul><li>Os dois metais são iguais.</li><li>Dilatam igualmente: a lâmina <b>não curva</b>.</li><li>Uma lâmina bimetálica precisa de metais <b>diferentes</b>.</li></ul>`
+          : `<ul><li>${s.T === 20 ? 'A 20 °C a lâmina está reta (foi soldada assim).' : `A lâmina curva-se ${lado}.`}</li>
+              ${s.T > 20 ? `<li>Aquecimento: o <b>${maior.toLowerCase()}</b> (maior \\(\\alpha\\)) dilata mais.</li><li>Ele fica do lado <b>de fora</b> da curva.</li>` : s.T < 20 ? `<li>Resfriamento: o <b>${maior.toLowerCase()}</b> (maior \\(\\alpha\\)) contrai mais.</li><li>Ele fica do lado <b>de dentro</b> da curva.</li>` : ''}
+              <li>O circuito abre quando a ponta sobe mais que o curso da mola (${nf(s.gap, 1)} mm).</li></ul>
+             <p class="st">Curvatura (lâmina de 10 cm, camadas de 0,5 mm):</p><div class="eq">\\[\\kappa \\approx \\frac{3\\,(\\alpha_1-\\alpha_2)\\,\\Delta T}{2h}\\]</div>`
       };
     },
     note: 'Desenho em escala real no comprimento e no deslocamento da ponta; apenas a espessura das camadas foi ampliada. Experimente trocar as camadas de lugar.'
