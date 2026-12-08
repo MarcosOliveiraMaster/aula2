@@ -24,10 +24,10 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
 
   /* ---------- Rotas: #area ou #area/bloco ---------- */
-  const AREAS = ['inicio', 'linear', 'superficial', 'volumetrica', 'liquidos', 'aplicacoes'];
+  const AREAS = [...document.querySelectorAll('.area[data-area]')].map(a => a.dataset.area);
   function route(){
     const [area0, part] = decodeURIComponent(location.hash.replace('#', '')).split('/');
-    const area = AREAS.includes(area0) ? area0 : 'inicio';
+    const area = AREAS.includes(area0) ? area0 : AREAS[0];
     document.querySelectorAll('.area').forEach(s => s.classList.toggle('active', s.dataset.area === area));
     document.querySelectorAll('.toc > a[data-area]').forEach(a => {
       const on = a.dataset.area === area;
@@ -46,6 +46,7 @@
   /* ---------- Inicialização ---------- */
   window.renderStaticFigs && renderStaticFigs();
   window.initExercises && initExercises();
+  window.initOndulatoria && initOndulatoria();
   route();
   renderMath(document.getElementById('conteudo'));
   window.initSims && initSims();

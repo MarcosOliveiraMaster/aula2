@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Física — Ondulatória: fenômenos ondulatórios com animações e atividades</title>
+<meta name="description" content="Ondulatória: características da onda, reflexão, refração, interferência, difração e polarização com animações, esquemas, quiz, afirmativas, situações-problema, flashcards e caça-palavras.">
+<link rel="stylesheet" href="assets/vendor/katex/katex.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<nav class="subject-tabs" aria-label="Escolha a matéria">
+  <a href="index.html">Dilatação Térmica</a>
+  <a href="ondulatoria.html" aria-current="page">Ondulatória</a>
+</nav>
+
+<div class="topbar">
+  <button class="btn" id="menuBtn" aria-controls="sidebar" aria-expanded="false">Sumário</button>
+  <b>Ondulatória</b>
+</div>
+<div class="scrim" id="scrim"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="Sumário">
+    <div class="brand">
+      <b>Ondulatória</b>
+      <small>Física · Ondas</small>
+    </div>
+
+    <nav class="toc" aria-label="Áreas de estudo">
+      <span class="toc-label">Sumário</span>
+      <a href="#caracteristicas" data-area="caracteristicas"><span class="ico">0.</span>Características da onda</a>
+      <div class="sub"><a href="#caracteristicas/sim">Animação</a><a href="#caracteristicas/teoria">Teoria</a><a href="#caracteristicas/exercicios">Questões</a></div>
+      <a href="#reflexao" data-area="reflexao"><span class="ico">1.</span>Reflexão</a>
+      <div class="sub"><a href="#reflexao/sim">Animação</a><a href="#reflexao/teoria">Teoria</a><a href="#reflexao/exercicios">Questões</a></div>
+      <a href="#refracao" data-area="refracao"><span class="ico">2.</span>Refração</a>
+      <div class="sub"><a href="#refracao/sim">Animação</a><a href="#refracao/teoria">Teoria</a><a href="#refracao/exercicios">Questões</a></div>
+      <a href="#interferencia" data-area="interferencia"><span class="ico">3.</span>Interferência</a>
+      <div class="sub"><a href="#interferencia/sim">Animação</a><a href="#interferencia/teoria">Teoria</a><a href="#interferencia/exercicios">Questões</a></div>
+      <a href="#difracao" data-area="difracao"><span class="ico">4.</span>Difração</a>
+      <div class="sub"><a href="#difracao/sim">Animação</a><a href="#difracao/teoria">Teoria</a><a href="#difracao/exercicios">Questões</a></div>
+      <a href="#polarizacao" data-area="polarizacao"><span class="ico">5.</span>Polarização</a>
+      <div class="sub"><a href="#polarizacao/sim">Animação</a><a href="#polarizacao/teoria">Teoria</a><a href="#polarizacao/exercicios">Questões</a></div>
+      <a href="#atividades" data-area="atividades"><span class="ico">6.</span>Atividades</a>
+      <div class="sub"><a href="#atividades/quiz">Quiz</a><a href="#atividades/afirm">Afirmativas</a><a href="#atividades/sit">Situações-problema</a><a href="#atividades/flash">Flashcards</a><a href="#atividades/caca">Caça-palavras</a></div>
+    </nav>
+
+    <div class="side-foot">
+      <div class="scoreboard" aria-live="polite">Acertos: <b id="globalScore">0</b> de <span id="globalTotal">0</span></div>
+    </div>
+  </aside>
+
+  <main id="conteudo">
+    <header class="hero">
+      <div class="mini">Física · Ondulatória · Ensino Médio e vestibulares</div>
+      <h1>Ondulatória</h1>
+      <div><b>Como estudar cada tema:</b></div>
+      <ol>
+        <li>Animação: mexa nos controles e observe a onda.</li>
+        <li>Teoria: tópicos, esquemas e fórmulas.</li>
+        <li>Questões teóricas simples, com resolução passo a passo (<span id="chipQ">questões</span>).</li>
+        <li>No fim, a área <b>Atividades</b> mistura todos os temas.</li>
+      </ol>
+    </header>
+
+    <!-- =========================================================
+         ÁREA 0 — CARACTERÍSTICAS DA ONDA
+         ========================================================= -->
+    <section class="area" id="area-caracteristicas" data-area="caracteristicas" aria-labelledby="h-caracteristicas">
+      <div class="area-head">
+        <div class="eyebrow">Área 0</div>
+        <h2 id="h-caracteristicas">Características da onda</h2>
+        <div class="steps-nav"><a href="#caracteristicas/sim">1. Animação</a><a href="#caracteristicas/teoria">2. Teoria</a><a href="#caracteristicas/exercicios">3. Questões</a></div>
+      </div>
+
+      <h3 class="block-title" id="caracteristicas-sim"><span class="num">1.</span>Animação: anatomia de uma onda</h3>
+      <div class="sim" data-sim="onda"></div>
+
+      <h3 class="block-title" id="caracteristicas-teoria"><span class="num">2.</span>Teoria</h3>
+      <div class="grid2">
+        <div class="card">
+          <h4>O que é uma onda</h4>
+          <ul>
+            <li>Perturbação que se <b>propaga</b>.</li>
+            <li>Transporta <b>energia</b>.</li>
+            <li><b>Não</b> transporta matéria: cada ponto do meio só oscila no lugar.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Quanto à natureza</h4>
+          <ul>
+            <li><b>Mecânica:</b> precisa de meio material (som, corda, água).</li>
+            <li><b>Eletromagnética:</b> propaga-se até no vácuo (luz, rádio, raios X).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h4>Quanto à direção de vibração</h4>
+        <ul>
+          <li><b>Transversal:</b> vibração perpendicular à propagação (luz, corda).</li>
+          <li><b>Longitudinal:</b> vibração na mesma direção da propagação (som no ar).</li>
+        </ul>
+        <figure class="fig" data-fig="transLong"><figcaption>Na corda, os pontos sobem e descem. Na mola, vão e voltam.</figcaption></figure>
+      </div>
+
+      <div class="card">
+        <h4>Elementos da onda</h4>
+        <figure class="fig" data-fig="ondaRotulada"></figure>
+        <ul>
+          <li><b>Crista:</b> ponto mais alto. <b>Vale:</b> ponto mais baixo.</li>
+          <li><b>Amplitude (A):</b> do equilíbrio até a crista. Ligada à energia (volume do som, brilho da luz).</li>
+          <li><b>Comprimento de onda (λ):</b> distância de um ciclo completo (crista a crista).</li>
+          <li><b>Frequência (f):</b> oscilações por segundo, em hertz (Hz). Definida pela <b>fonte</b>.</li>
+          <li><b>Período (T):</b> tempo de uma oscilação.</li>
+        </ul>
+        <div class="lbl">Frequência e período:</div>
+        <div class="formula">\[ f = \dfrac{1}{T} \]</div>
+        <div class="lbl">Velocidade da onda (depende do meio):</div>
+        <div class="formula">\[ v = \lambda \cdot f \]</div>
+      </div>
+
+      <div class="callout trap">
+        <b class="t">Pegadinhas</b>
+        <ul>
+          <li>Amplitude <b>não</b> muda a velocidade da onda.</li>
+          <li>O <b>meio</b> define a velocidade; a <b>fonte</b> define a frequência.</li>
+          <li>No mesmo meio: frequência maior ⇒ λ menor.</li>
+        </ul>
+      </div>
+
+      <h3 class="block-title" id="caracteristicas-exercicios"><span class="num">3.</span>Questões</h3>
+      <div class="ond-ex" data-tema="caracteristicas"></div>
+    </section>
+
+    <!-- =========================================================
+         ÁREA 1 — REFLEXÃO
+         ========================================================= -->
+    <section class="area" id="area-reflexao" data-area="reflexao" aria-labelledby="h-reflexao">
+      <div class="area-head">
+        <div class="eyebrow">Área 1</div>
+        <h2 id="h-reflexao">Reflexão</h2>
+        <div class="steps-nav"><a href="#reflexao/sim">1. Animação</a><a href="#reflexao/teoria">2. Teoria</a><a href="#reflexao/exercicios">3. Questões</a></div>
+      </div>
+
+      <h3 class="block-title" id="reflexao-sim"><span class="num">1.</span>Animação: onda batendo numa superfície</h3>
+      <div class="sim" data-sim="reflexao"></div>
+
+      <h3 class="block-title" id="reflexao-teoria"><span class="num">2.</span>Teoria</h3>
+      <div class="card">
+        <h4>O que é</h4>
+        <ul>
+          <li>A onda encontra uma fronteira e <b>volta ao mesmo meio</b>.</li>
+          <li>Velocidade, frequência e comprimento de onda <b>não mudam</b>.</li>
+          <li>Muda apenas a <b>direção</b> de propagação.</li>
+        </ul>
+        <figure class="fig" data-fig="reflexaoRaio"></figure>
+        <div class="lbl">Lei da reflexão (ângulos medidos a partir da normal):</div>
+        <div class="formula">\[ i = r \]</div>
+        <ul>
+          <li>Raio incidente, raio refletido e normal ficam no <b>mesmo plano</b>.</li>
+        </ul>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h4>Regular × difusa</h4>
+          <ul>
+            <li><b>Regular:</b> superfície lisa (espelho); raios paralelos saem paralelos.</li>
+            <li><b>Difusa:</b> superfície rugosa; a luz se espalha.</li>
+            <li>É a reflexão difusa que nos permite ver os objetos.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>Reflexão do som</h4>
+          <ul>
+            <li><b>Eco:</b> som refletido ouvido separado do original.</li>
+            <li><b>Sonar</b> e <b>ecolocalização</b> (morcegos, golfinhos).</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="fig" data-fig="difusa"></figure>
+      <div class="callout trap">
+        <b class="t">Pegadinhas</b>
+        <ul>
+          <li>O ângulo é medido com a <b>normal</b>, não com a superfície.</li>
+          <li>Na reflexão difusa a lei \(i = r\) continua valendo em cada pedacinho da superfície.</li>
+        </ul>
+      </div>
+
+      <h3 class="block-title" id="reflexao-exercicios"><span class="num">3.</span>Questões</h3>
+      <div class="ond-ex" data-tema="reflexao"></div>
+    </section>
+
+    <!-- =========================================================
+         ÁREA 2 — REFRAÇÃO
+         ========================================================= -->
+    <section class="area" id="area-refracao" data-area="refracao" aria-labelledby="h-refracao">
+      <div class="area-head">
+        <div class="eyebrow">Área 2</div>
+        <h2 id="h-refracao">Refração</h2>
+        <div class="steps-nav"><a href="#refracao/sim">1. Animação</a><a href="#refracao/teoria">2. Teoria</a><a href="#refracao/exercicios">3. Questões</a></div>
+      </div>
+
+      <h3 class="block-title" id="refracao-sim"><span class="num">1.</span>Animação: onda mudando de meio</h3>
+      <div class="sim" data-sim="refracao"></div>
+
+      <h3 class="block-title" id="refracao-teoria"><span class="num">2.</span>Teoria</h3>
+      <div class="card">
+        <h4>O que é</h4>
+        <ul>
+          <li>A onda <b>muda de meio</b> e, por isso, <b>muda de velocidade</b>.</li>
+          <li><b>Frequência:</b> não muda (vem da fonte).</li>
+          <li><b>Comprimento de onda:</b> muda junto com a velocidade.</li>
+          <li><b>Direção:</b> muda se a incidência for oblíqua; não muda se for pela normal.</li>
+        </ul>
+        <figure class="fig" data-fig="frentes"><figcaption>No meio mais lento, as frentes de onda ficam mais próximas.</figcaption></figure>
+      </div>
+      <div class="card">
+        <h4>Índice de refração</h4>
+        <div class="lbl">Compara a velocidade da luz no vácuo (c) com a do meio (v):</div>
+        <div class="formula">\[ n = \dfrac{c}{v} \]</div>
+        <ul>
+          <li>n maior ⇒ luz mais lenta ⇒ meio mais <b>refringente</b>.</li>
+          <li>Valores típicos: ar ≈ 1,00; água ≈ 1,33; vidro ≈ 1,5; diamante ≈ 2,42.</li>
+        </ul>
+        <div class="lbl">Lei de Snell (só para ler, sem cálculo):</div>
+        <div class="formula">\[ n_1 \sin i = n_2 \sin r \]</div>
+        <figure class="fig" data-fig="refracaoRaio"></figure>
+        <ul>
+          <li>Entrou em meio <b>mais lento</b>: o raio se <b>aproxima</b> da normal.</li>
+          <li>Entrou em meio <b>mais rápido</b>: o raio se <b>afasta</b> da normal.</li>
+        </ul>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h4>Reflexão total</h4>
+          <ul>
+            <li>Ocorre do meio de n <b>maior</b> para o de n <b>menor</b>.</li>
+            <li>Ângulo de incidência maior que o <b>ângulo limite</b>.</li>
+            <li>Usada nas <b>fibras ópticas</b>.</li>
+          </ul>
+          <figure class="fig" data-fig="fibra"></figure>
+        </div>
+        <div class="card">
+          <h4>Dispersão</h4>
+          <ul>
+            <li>Cada cor tem um índice de refração diferente.</li>
+            <li>A luz branca se separa em cores: prisma, arco-íris.</li>
+          </ul>
+          <figure class="fig" data-fig="prisma"></figure>
+        </div>
+      </div>
+      <div class="callout trap">
+        <b class="t">Pegadinhas</b>
+        <ul>
+          <li>Refração é mudar de <b>velocidade</b>, não necessariamente de direção.</li>
+          <li>A frequência (a cor da luz) <b>não muda</b> na refração.</li>
+        </ul>
+      </div>
+
+      <h3 class="block-title" id="refracao-exercicios"><span class="num">3.</span>Questões</h3>
+      <div class="ond-ex" data-tema="refracao"></div>
+    </section>
+
+    <!-- =========================================================
+         ÁREA 3 — INTERFERÊNCIA
+         ========================================================= -->
+    <section class="area" id="area-interferencia" data-area="interferencia" aria-labelledby="h-interferencia">
+      <div class="area-head">
+        <div class="eyebrow">Área 3</div>
+        <h2 id="h-interferencia">Interferência</h2>
+        <div class="steps-nav"><a href="#interferencia/sim">1. Animação</a><a href="#interferencia/teoria">2. Teoria</a><a href="#interferencia/exercicios">3. Questões</a></div>
+      </div>
+
+      <h3 class="block-title" id="interferencia-sim"><span class="num">1.</span>Animação: duas fontes</h3>
+      <div class="sim" data-sim="interferencia"></div>
+
+      <h3 class="block-title" id="interferencia-teoria"><span class="num">2.</span>Teoria</h3>
+      <div class="card">
+        <h4>O que é</h4>
+        <ul>
+          <li>Duas ou mais ondas chegam ao <b>mesmo ponto</b> ao mesmo tempo.</li>
+          <li>Os deslocamentos se <b>somam</b> (princípio da superposição).</li>
+        </ul>
+        <div class="lbl">Deslocamento resultante:</div>
+        <div class="formula">\[ y = y_1 + y_2 \]</div>
+        <figure class="fig" data-fig="pulsos"></figure>
+        <ul>
+          <li><b>Construtiva:</b> crista com crista; a amplitude aumenta.</li>
+          <li><b>Destrutiva:</b> crista com vale; a amplitude diminui ou zera.</li>
+          <li>Depois do encontro, cada onda segue <b>como era antes</b>.</li>
+        </ul>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h4>Duas fontes</h4>
+          <ul>
+            <li>Formam linhas de reforço e linhas de cancelamento.</li>
+            <li>Experimento de Young: franjas claras e escuras provam que a luz é onda.</li>
+          </ul>
+          <figure class="fig" data-fig="duasFontes"></figure>
+        </div>
+        <div class="card">
+          <h4>No dia a dia</h4>
+          <ul>
+            <li>Cores de bolhas de sabão e manchas de óleo.</li>
+            <li>Fones com cancelamento de ruído.</li>
+            <li>Ondas estacionárias em cordas de violão.</li>
+          </ul>
+          <figure class="fig" data-fig="bolha"></figure>
+        </div>
+      </div>
+      <div class="callout trap">
+        <b class="t">Pegadinhas</b>
+        <ul>
+          <li>Interferência destrutiva <b>não destrói</b> a energia: ela é redistribuída para outros pontos.</li>
+          <li>As ondas não "batem" e voltam: elas se atravessam.</li>
+        </ul>
+      </div>
+
+      <h3 class="block-title" id="interferencia-exercicios"><span class="num">3.</span>Questões</h3>
+      <div class="ond-ex" data-tema="interferencia"></div>
+    </section>
+
+    <!-- =========================================================
+         ÁREA 4 — DIFRAÇÃO
+         ========================================================= -->
+    <section class="area" id="area-difracao" data-area="difracao" aria-labelledby="h-difracao">
+      <div class="area-head">
+        <div class="eyebrow">Área 4</div>
+        <h2 id="h-difracao">Difração</h2>
+        <div class="steps-nav"><a href="#difracao/sim">1. Animação</a><a href="#difracao/teoria">2. Teoria</a><a href="#difracao/exercicios">3. Questões</a></div>
+      </div>
+
+      <h3 class="block-title" id="difracao-sim"><span class="num">1.</span>Animação: onda passando por uma fenda</h3>
+      <div class="sim" data-sim="difracao"></div>
+
+      <h3 class="block-title" id="difracao-teoria"><span class="num">2.</span>Teoria</h3>
+      <div class="card">
+        <h4>O que é</h4>
+        <ul>
+          <li>A onda <b>contorna obstáculos</b> e se <b>espalha</b> ao passar por fendas.</li>
+          <li>Frequência, velocidade e λ <b>não mudam</b>; muda a direção de propagação.</li>
+          <li>Cada ponto da fenda age como uma nova fonte (princípio de Huygens).</li>
+        </ul>
+        <div class="lbl">Difração intensa quando a abertura a é parecida com λ:</div>
+        <div class="formula">\[ a \approx \lambda \]</div>
+        <div class="grid2">
+          <figure class="fig" data-fig="fenda"><figcaption>Fenda estreita: a onda se espalha.</figcaption></figure>
+          <figure class="fig" data-fig="fenda" data-opt='{"grande":true}'><figcaption>Fenda larga: a onda passa quase reta.</figcaption></figure>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card">
+          <h4>Som × luz</h4>
+          <ul>
+            <li>Som: λ de centímetros a metros ⇒ contorna portas e muros.</li>
+            <li>Luz visível: λ muito pequeno ⇒ quase não contorna.</li>
+            <li>Por isso ouvimos quem está atrás do muro, mas não vemos.</li>
+          </ul>
+          <figure class="fig" data-fig="muro"></figure>
+        </div>
+        <div class="card">
+          <h4>No dia a dia</h4>
+          <ul>
+            <li>Ondas do mar entrando num porto.</li>
+            <li>Rádio AM pegando atrás de morros.</li>
+            <li>Cores de um CD (difração + interferência).</li>
+          </ul>
+          <figure class="fig" data-fig="cd"></figure>
+        </div>
+      </div>
+      <div class="callout trap">
+        <b class="t">Pegadinhas</b>
+        <ul>
+          <li>Fenda <b>menor</b> (próxima de λ) ⇒ difração <b>maior</b>.</li>
+          <li>Difração não é refração: a onda continua no <b>mesmo meio</b>.</li>
+        </ul>
+      </div>
+
+      <h3 class="block-title" id="difracao-exercicios"><span class="num">3.</span>Questões</h3>
+      <div class="ond-ex" data-tema="difracao"></div>
+    </section>
+
+    <!-- =========================================================
+         ÁREA 5 — POLARIZAÇÃO
+         ========================================================= -->
+    <section class="area" id="area-polarizacao" data-area="polarizacao" aria-labelledby="h-polarizacao">
+      <div class="area-head">
+        <div class="eyebrow">Área 5</div>
+        <h2 id="h-polarizacao">Polarização</h2>
+        <div class="steps-nav"><a href="#polarizacao/sim">1. Animação</a><a href="#polarizacao/teoria">2. Teoria</a><a href="#polarizacao/exercicios">3. Questões</a></div>
+      </div>
+
+      <h3 class="block-title" id="polarizacao-sim"><span class="num">1.</span>Animação: filtros polarizadores</h3>
+      <div class="sim" data-sim="polarizacao"></div>
+
+      <h3 class="block-title" id="polarizacao-teoria"><span class="num">2.</span>Teoria</h3>
+      <div class="card">
+        <h4>O que é</h4>
+        <ul>
+          <li>Selecionar <b>um único plano</b> de vibração da onda.</li>
+          <li>Só acontece com ondas <b>transversais</b>.</li>
+          <li>O som no ar é longitudinal: <b>não</b> se polariza.</li>
+          <li>A luz se polariza: isso prova que ela é transversal.</li>
+        </ul>
+        <figure class="fig" data-fig="polarizadores"><figcaption>Filtros alinhados: a luz polarizada passa.</figcaption></figure>
+        <figure class="fig" data-fig="polarizadores" data-opt='{"cruzados":true}'><figcaption>Filtros cruzados (90°): praticamente nada passa.</figcaption></figure>
+        <div class="lbl">Intensidade após o 2º filtro (lei de Malus, só para ler):</div>
+        <div class="formula">\[ I = I_0 \cos^2 \theta \]</div>
+        <ul>
+          <li>θ = 0°: passa tudo que chegou. θ = 90°: não passa nada.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>No dia a dia</h4>
+        <ul>
+          <li>Óculos de sol polarizados cortam reflexos da água e do asfalto.</li>
+          <li>Cinema 3D: cada olho recebe uma polarização.</li>
+          <li>Telas de LCD e filtros fotográficos.</li>
+        </ul>
+        <figure class="fig" data-fig="oculos"></figure>
+      </div>
+      <div class="callout trap">
+        <b class="t">Pegadinhas</b>
+        <ul>
+          <li>Polarizador <b>não muda</b> a cor (frequência) da luz, só a intensidade.</li>
+          <li>"Pode ser polarizada" ⇒ onda <b>transversal</b>.</li>
+        </ul>
+      </div>
+
+      <h3 class="block-title" id="polarizacao-exercicios"><span class="num">3.</span>Questões</h3>
+      <div class="ond-ex" data-tema="polarizacao"></div>
+    </section>
+
+    <!-- =========================================================
+         ÁREA 6 — ATIVIDADES (todos os temas)
+         ========================================================= -->
+    <section class="area" id="area-atividades" data-area="atividades" aria-labelledby="h-atividades">
+      <div class="area-head">
+        <div class="eyebrow">Área 6</div>
+        <h2 id="h-atividades">Atividades: todos os temas</h2>
+        <div class="steps-nav"><a href="#atividades/quiz">Quiz</a><a href="#atividades/afirm">Afirmativas</a><a href="#atividades/sit">Situações-problema</a><a href="#atividades/flash">Flashcards</a><a href="#atividades/caca">Caça-palavras</a></div>
+      </div>
+      <figure class="fig" data-fig="fenomenos"></figure>
+
+      <h3 class="block-title" id="atividades-quiz"><span class="num">1.</span>Quiz</h3>
+      <ul class="act-info"><li>10 perguntas sorteadas de um banco de 30.</li><li>As perguntas e a ordem das alternativas mudam a cada carregamento.</li></ul>
+      <div id="act-quiz"></div>
+
+      <h3 class="block-title" id="atividades-afirm"><span class="num">2.</span>Escolha as afirmativas certas</h3>
+      <ul class="act-info"><li>Cada item tem de 1 a 5 afirmativas (I a V).</li><li>O número de afirmativas verdadeiras não é fixo: pode ser nenhuma, algumas ou todas.</li><li>10 itens sorteados de 30, diferentes a cada carregamento.</li></ul>
+      <div id="act-afirm"></div>
+
+      <h3 class="block-title" id="atividades-sit"><span class="num">3.</span>Situações-problema</h3>
+      <ul class="act-info"><li>Leia a situação e marque o fenômeno que atua.</li><li>A explicação mostra a característica da onda envolvida.</li></ul>
+      <div id="act-sit"></div>
+
+      <h3 class="block-title" id="atividades-flash"><span class="num">4.</span>Flashcards</h3>
+      <div id="act-flash"></div>
+
+      <h3 class="block-title" id="atividades-caca"><span class="num">5.</span>Caça-palavras</h3>
+      <div id="act-caca"></div>
+    </section>
+
+    <footer>
+      <ul>
+        <li>As animações usam modelos simplificados das ondas.</li>
+        <li>Nesta matéria as questões são teóricas: as fórmulas aparecem só na teoria.</li>
+        <li>Fórmulas renderizadas com <a href="https://katex.org" rel="noopener">KaTeX</a> (licença MIT).</li>
+      </ul>
+    </footer>
+  </main>
+</div>
+
+<script src="assets/vendor/katex/katex.min.js"></script>
+<script src="assets/vendor/katex/auto-render.min.js"></script>
+<script src="assets/js/figuras.js"></script>
+<script src="assets/js/ond-figuras.js"></script>
+<script src="assets/js/simuladores.js"></script>
+<script src="assets/js/ond-animacoes.js"></script>
+<script src="assets/js/ond-conteudo.js"></script>
+<script src="assets/js/ond-atividades.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

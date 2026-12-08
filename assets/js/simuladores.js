@@ -231,7 +231,7 @@
   /* =========================================================
      0) PARTÍCULAS — origem microscópica
      ========================================================= */
-  const SIM_DEFS = {};
+  const SIM_DEFS = window.SIM_DEFS = Object.assign(window.SIM_DEFS || {}, {});
 
   SIM_DEFS.particulas = {
     title: 'Agitação térmica em um sólido (modelo de partículas)',
@@ -818,4 +818,6 @@
     requestAnimationFrame(t => { last = t; requestAnimationFrame(loop); });
   };
   window.SIMS = SIMS;
+  // ferramentas reutilizadas pelas animações de Ondulatória
+  window.SimKit = { nf, tn, sgn, clamp, lerp, mix, tempTint, text, arrow, dblArrow, drawThermo, drawFlame, roundRect, col, steps, ease, SIM_DEFS };
 })();
