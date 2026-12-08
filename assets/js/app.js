@@ -13,17 +13,6 @@
     });
   };
 
-  /* ---------- Tema claro/escuro ---------- */
-  function setTheme(t){
-    document.documentElement.setAttribute('data-theme', t);
-    try { localStorage.setItem('dt-theme', t); } catch (e) {}
-    document.dispatchEvent(new Event('themechange'));
-    document.querySelectorAll('[data-theme-toggle]').forEach(b => b.setAttribute('aria-pressed', t === 'dark'));
-  }
-  document.querySelectorAll('[data-theme-toggle]').forEach(b => b.addEventListener('click', () => {
-    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-  }));
-
   /* ---------- Menu lateral (celular) ---------- */
   const sidebar = document.getElementById('sidebar'), scrim = document.getElementById('scrim'), menuBtn = document.getElementById('menuBtn');
   const closeMenu = () => { sidebar.classList.remove('open'); scrim.classList.remove('show'); menuBtn.setAttribute('aria-expanded', 'false'); };
@@ -60,5 +49,4 @@
   route();
   renderMath(document.getElementById('conteudo'));
   window.initSims && initSims();
-  setTheme(document.documentElement.getAttribute('data-theme') || 'light');
 })();
