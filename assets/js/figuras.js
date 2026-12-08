@@ -275,7 +275,7 @@
     (root || document).querySelectorAll('figure[data-fig]').forEach(fig => {
       if (fig.dataset.done) return;
       const fn = F[fig.dataset.fig];
-      if (fn) fig.insertAdjacentHTML('afterbegin', fn());
+      if (fn) fig.insertAdjacentHTML('afterbegin', fn(fig.dataset.opt ? JSON.parse(fig.dataset.opt) : undefined));
       fig.dataset.done = '1';
     });
   };
