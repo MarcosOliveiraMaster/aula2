@@ -197,7 +197,7 @@ export const requisitos: Requisito[] = [
   { id: 'RF04', tipo: 'RF', descricao: 'Enviar o resumo semanal e alertas de falta pelo WhatsApp.', prioridade: 'Must', origem: 'F1–F3', tela: 'Avisos' },
   { id: 'RF05', tipo: 'RF', descricao: 'Mostrar evolução mensal da média por disciplina.', prioridade: 'Should', origem: 'F1–F3, D1', tela: 'Evolução' },
   { id: 'RF06', tipo: 'RF', descricao: 'Listar aulas futuras e permitir pedido de reagendamento.', prioridade: 'Should', origem: 'F1–F3, P1–P5', tela: 'Agenda' },
-  { id: 'RF08', tipo: 'RF', descricao: 'Sugerir atividades para a família apoiar em casa.', prioridade: 'Could', origem: 'P1–P5', tela: 'Resumo semanal' },
+  { id: 'RF07', tipo: 'RF', descricao: 'Sugerir atividades para a família apoiar em casa.', prioridade: 'Could', origem: 'P1–P5', tela: 'Resumo semanal' },
   { id: 'RNF01', tipo: 'RNF', descricao: 'Funcionar em celular, em telas a partir de 360 px.', prioridade: 'Must', origem: 'F1–F3', tela: 'Todas' },
   { id: 'RNF02', tipo: 'RNF', descricao: 'Acesso apenas do responsável vinculado ao aluno (LGPD).', prioridade: 'Must', origem: 'D1, SWOT', tela: 'Login' },
   { id: 'RNF03', tipo: 'RNF', descricao: 'Linguagem simples, sem jargão pedagógico.', prioridade: 'Must', origem: 'F1–F3', tela: 'Todas' },

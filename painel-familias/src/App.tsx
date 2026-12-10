@@ -89,8 +89,8 @@ function Grafico({ dados }: { dados: EvolucaoMensal[] }) {
                 transition={{ delay: 0.4 + k * 0.25 + i * 0.15, type: 'spring', stiffness: 400 }}
                 onMouseEnter={() => setFoco({ d: k, i })} onMouseLeave={() => setFoco(null)} style={{ cursor: 'pointer' }} />
             ))}
-            <rect x={P + k * 130} y={2} width={12} height={12} rx={6} fill={CORES[k]} />
-            <text x={P + k * 130 + 18} y={12} className="rotulo">{d.disciplina}</text>
+            <rect x={P + k * 130} y={10} width={12} height={12} rx={6} fill={CORES[k]} />
+            <text x={P + k * 130 + 18} y={20} className="rotulo">{d.disciplina}</text>
           </g>
         );
       })}
