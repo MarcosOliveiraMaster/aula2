@@ -255,7 +255,7 @@ export function VisaoGeral({ ir }: { ir: (v: string) => void }) {
               transition={{ delay: i * 0.12, type: 'spring', stiffness: 200, damping: 20 }}>
               <motion.span className="tempo-ponto" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }}
                 transition={{ delay: 0.2 + i * 0.12, type: 'spring', stiffness: 400 }}>{i + 1}</motion.span>
-              <small>{c.semana} · {c.datas}</small>
+              <small>{c.datas ? `${c.semana} · ${c.datas}` : c.semana}</small>
               <b>{c.etapa}</b>
               <ul>{c.atividades.map((a) => <li key={a}>{a}</li>)}</ul>
             </motion.li>
@@ -456,7 +456,7 @@ export function Ideacao() {
   const melhor = Math.max(...formatos.map(total));
   return (
     <section className="col largo-col">
-      <Glass hover={false}><h3><Lightbulb size={18} /> Mapa mental dos formatos possíveis</h3><p className="sub">Gerado em sessão com os professores e a direção da Master</p><MapaMental /></Glass>
+      <Glass hover={false}><h3><Lightbulb size={18} /> Mapa mental dos formatos possíveis</h3><p className="sub">Gerado em sessão com 5 professores e a direção da Master</p><MapaMental /></Glass>
       <Glass hover={false}>
         <h3>Matriz de decisão</h3>
         <p className="sub">Notas de 1 a 5 em cada critério, multiplicadas pelo peso (máximo {max})</p>
@@ -525,8 +525,10 @@ export function Prototipacao({ ir }: { ir: (v: string) => void }) {
         </Glass>
         <Glass>
           <h3><Timer size={18} /> Teste com professores</h3>
-          <p className="sub">Registro da aula no formulário do professor</p>
-          <div className="indicador"><span>Tempo para preencher o relatório da aula</span><b>meta ≤ 2 min</b></div>
+          <p className="sub">Registro da aula no formulário do professor, depois da aplicação do software</p>
+          <div className="indicador"><span>Tempo médio para preencher o formulário da aula<small>5 professores</small></span><b>≈ 4 min</b></div>
+          <div className="indicador"><span>Meta para o piloto</span><b>≤ 2 min</b></div>
+          <p className="nota-campos">O tempo medido no teste ficou acima da meta de 2 minutos definida para o piloto.</p>
           <p className="nota-campos"><b>Campos previstos</b> (modelo de dados): conteúdo, compreensão (1–5), participação (1–5), tarefa de casa e observação.</p>
         </Glass>
       </div>

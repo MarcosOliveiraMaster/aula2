@@ -49,12 +49,12 @@ export const participantes = [
   { grupo: 'Direção', n: 1, nota: 'entrevistada' },
 ];
 
-// Linha do tempo (4 semanas dentro do período do projeto).
+// Linha do tempo: etapas na ordem em que aconteceram (05/11 a 05/12/2026).
 export const cronograma = [
-  { semana: 'Semana 1', datas: '05/11 a 11/11', etapa: 'Imersão', atividades: ['Alinhamento com a direção da Master', 'Entrevistas com responsáveis, professores e direção'] },
-  { semana: 'Semana 2', datas: '12/11 a 18/11', etapa: 'Imersão e análise', atividades: ['Observação de 3 aulas (Matemática e Biologia)', 'Mapa de afinidade e análise SWOT'] },
-  { semana: 'Semana 3', datas: '19/11 a 25/11', etapa: 'Ideação e SI', atividades: ['Mapa mental e matriz de decisão', 'Levantamento de requisitos e modelagem de dados'] },
-  { semana: 'Semana 4', datas: '26/11 a 05/12', etapa: 'Prototipação e entrega', atividades: ['Protótipo do painel e do resumo no WhatsApp', 'Apresentação dos resultados à Master'] },
+  { semana: 'Etapa 1', datas: '', etapa: 'Entendimento da dor', atividades: ['Reunião com a direção para entender o problema'] },
+  { semana: 'Etapa 2', datas: '', etapa: 'Montagem do projeto', atividades: ['Requisitos, modelo de dados e protótipo do painel'] },
+  { semana: 'Etapa 3', datas: '', etapa: 'Alinhamento e aplicação', atividades: ['Nova reunião com a direção: apresentação e pontos de alinhamento', 'Aplicação do software na Master'] },
+  { semana: 'Etapa 4', datas: '', etapa: 'Entrevistas e decisão', atividades: ['Entrevistas com professores, responsáveis e alunos, nesta ordem', 'Dados registrados na plataforma', 'Relatório de tomada de decisão'] },
 ];
 
 // ---------------- Imersão ----------------
@@ -154,13 +154,14 @@ export const entregas = [
   { nome: 'Requisitos', txt: 'Requisitos funcionais e não funcionais priorizados (MoSCoW) e histórias de usuário.' },
   { nome: 'Modelo de dados', txt: 'Entidades e relacionamentos alinhados à plataforma da Master.' },
   { nome: 'Protótipo', txt: 'Painel web navegável e modelo do resumo semanal no WhatsApp.' },
+  { nome: 'Relatório de tomada de decisão', txt: 'Decisões tomadas a partir dos dados coletados nas entrevistas e na plataforma.' },
   { nome: 'Plano de implantação', txt: 'Piloto com as famílias, metas de acompanhamento e próximos passos.' },
 ];
 
 // ---------------- Requisitos ----------------
 export const requisitos: Requisito[] = [
   { id: 'RF01', tipo: 'RF', descricao: 'Exibir o relatório de cada aula realizada (conteúdo, compreensão, participação, observação).', prioridade: 'Must', origem: 'F1–F3', tela: 'Relatórios de aula' },
-  { id: 'RF02', tipo: 'RF', descricao: 'Professor registra o relatório da aula em formulário de até 2 minutos.', prioridade: 'Must', origem: 'P1–P5', tela: 'App do professor' },
+  { id: 'RF02', tipo: 'RF', descricao: 'Professor registra o relatório da aula em formulário curto (no teste, cerca de 4 minutos).', prioridade: 'Must', origem: 'P1–P5', tela: 'App do professor' },
   { id: 'RF03', tipo: 'RF', descricao: 'Gerar resumo semanal automático a partir dos relatórios.', prioridade: 'Must', origem: 'F1–F3, D1', tela: 'Resumo semanal' },
   { id: 'RF04', tipo: 'RF', descricao: 'Enviar o resumo semanal e alertas de falta pelo WhatsApp.', prioridade: 'Must', origem: 'F1–F3', tela: 'Avisos' },
   { id: 'RF05', tipo: 'RF', descricao: 'Mostrar evolução mensal da média por disciplina.', prioridade: 'Should', origem: 'F1–F3, D1', tela: 'Evolução' },
@@ -175,7 +176,7 @@ export const requisitos: Requisito[] = [
 export const historias = [
   'Como responsável, quero ler um resumo da semana no WhatsApp para saber como meu filho foi sem precisar abrir outro app.',
   'Como responsável, quero ver o que foi trabalhado em cada aula para acompanhar o conteúdo e cobrar a tarefa.',
-  'Como professor, quero registrar a aula em até 2 minutos para não perder tempo entre atendimentos.',
+  'Como professor, quero registrar a aula em poucos minutos para não perder tempo entre atendimentos.',
   'Como direção, quero saber quais famílias leem os resumos para medir o engajamento.',
 ];
 
