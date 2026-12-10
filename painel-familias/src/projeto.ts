@@ -51,9 +51,9 @@ export const participantes = [
 
 // Linha do tempo: etapas na ordem em que aconteceram (05/11 a 05/12/2026).
 export const cronograma = [
-  { semana: 'Etapa 1', datas: '', etapa: 'Entendimento da dor', atividades: ['Reunião com a direção para entender o problema'] },
-  { semana: 'Etapa 2', datas: '', etapa: 'Montagem do projeto', atividades: ['Requisitos, modelo de dados e protótipo do painel'] },
-  { semana: 'Etapa 3', datas: '', etapa: 'Alinhamento e aplicação', atividades: ['Apresentação à direção e pontos de alinhamento', 'Aplicação do software na Master'] },
+  { semana: 'Etapa 1', datas: '09/11', etapa: 'Entendimento da dor', atividades: ['09/11 · Reunião com a direção para entender o problema'] },
+  { semana: 'Etapa 2', datas: '09/11 a 10/11', etapa: 'Montagem do projeto', atividades: ['Requisitos, modelo de dados e protótipo do painel'] },
+  { semana: 'Etapa 3', datas: '10/11', etapa: 'Alinhamento e aplicação', atividades: ['10/11 · Apresentação à direção e pontos de alinhamento', 'Aplicação do software na Master'] },
   { semana: 'Etapa 4', datas: '12/11 a 16/11', etapa: 'Entrevistas e observação', atividades: ['12/11 · Administrativo da Master (direção)', '14/11 · Responsáveis', '14/11 · Alunos (observação das aulas)', '16/11 · Professores'] },
   { semana: 'Etapa 5', datas: '17/11 a 05/12', etapa: 'Dados e decisão', atividades: ['Dados registrados na plataforma', 'Relatório de tomada de decisão'] },
 ];
