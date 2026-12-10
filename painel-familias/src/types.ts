@@ -2,7 +2,7 @@
 // Seguem as mesmas entidades da plataforma Master (aluno, professor, aula),
 // para que o painel consuma os dados existentes via API, sem retrabalho.
 
-export type Disciplina = 'Matemática' | 'Português' | 'Química' | 'Física' | 'Inglês';
+export type Disciplina = 'Matemática' | 'Biologia';
 
 export interface Aluno {
   id: string;

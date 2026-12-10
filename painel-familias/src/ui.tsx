@@ -39,7 +39,7 @@ export function Glass({ children, className = '', style, hover = true, ...rest }
 }
 
 export function Numero({ to, decimals = 0, suffix = '', prefix = '' }: { to: number; decimals?: number; suffix?: string; prefix?: string }) {
-  return <CountUp to={to} decimals={decimals} suffix={suffix} prefix={prefix} duration={1.6} separator="." />;
+  return <CountUp to={to} decimals={decimals} suffix={suffix} prefix={prefix} duration={1.6} separator="." trigger="load" />;
 }
 
 /** Barra horizontal que cresce quando entra na tela. */

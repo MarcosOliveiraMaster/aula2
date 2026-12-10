@@ -8,7 +8,8 @@ import {
 import './App.css';
 import { aluno, aulas, evolucao, notificacoes, professores, relatorios } from './data';
 import type { Aula, EvolucaoMensal, StatusAula } from './types';
-import { Ideacao, Imersao, Prototipacao, Requisitos, ResumoView, VisaoGeral } from './Projeto';
+import { Ideacao, Imersao, Prototipacao, Requisitos, ResumoView, Rodape, VisaoGeral } from './Projeto';
+import logoMaster from './assets/logo-master.png';
 import { Barra, Glass, Nivel, Numero, Tag, item, pagina } from './ui';
 import Aurora from './rb/Aurora';
 import ClickSpark from './rb/ClickSpark';
@@ -16,7 +17,6 @@ import SplitText from './rb/SplitText';
 import BlurText from './rb/BlurText';
 import GradientText from './rb/GradientText';
 import ShinyText from './rb/ShinyText';
-import RotatingText from './rb/RotatingText';
 import Magnet from './rb/Magnet';
 import StarBorder from './rb/StarBorder';
 
@@ -206,10 +206,11 @@ export default function App() {
           <motion.aside className="menu glass-solido" initial={{ x: -60, opacity: 0 }} animate={{ x: 0, opacity: 1 }}
             transition={{ type: 'spring', stiffness: 120, damping: 18 }}>
             <div className="marca">
-              <motion.span className="logo" animate={{ rotate: [0, 8, -8, 0] }} transition={{ repeat: Infinity, duration: 6, ease: 'easeInOut' }}
-                whileHover={{ scale: 1.15, rotate: 180 }}>M</motion.span>
+              <motion.img src={logoMaster} alt="Logo da Master Educação" className="logo-img" width={46} height={46}
+                animate={{ y: [0, -3, 0] }} transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
+                whileHover={{ scale: 1.12, rotate: -6 }} />
               <div>
-                <GradientText colors={['#c2410c', '#f97316', '#fdba74', '#f97316', '#c2410c']} animationSpeed={6} className="nome-marca">Master</GradientText>
+                <GradientText colors={['#c2410c', '#f97316', '#fdba74', '#f97316', '#c2410c']} animationSpeed={6} className="nome-marca">Master Educação</GradientText>
                 <small>Painel da Família</small>
               </div>
             </div>
@@ -243,10 +244,7 @@ export default function App() {
                 </motion.span>
               ) : (
                 <motion.div className="resp" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}>
-                  <span className="foco">Em foco:
-                    <RotatingText texts={['Matemática', 'Física', 'Química', 'Português']} rotationInterval={2400} mainClassName="rot-txt"
-                      staggerDuration={0.02} splitBy="characters" />
-                  </span>
+                  <span className="demo-faixa">Demonstração com dados fictícios</span>
                   <motion.span className="avatar" whileHover={{ scale: 1.12, rotate: 8 }}>RA</motion.span>
                 </motion.div>
               )}
@@ -285,7 +283,7 @@ export default function App() {
                 {view === 'problema' && <VisaoGeral ir={setView} />}
                 {view === 'imersao' && <Imersao />}
                 {view === 'ideacao' && <Ideacao />}
-                {view === 'prototipo' && <Prototipacao />}
+                {view === 'prototipo' && <Prototipacao ir={setView} />}
                 {view === 'si' && <Requisitos />}
 
                 {view === 'relatorios' && (
@@ -368,6 +366,7 @@ export default function App() {
                 )}
               </motion.div>
             </AnimatePresence>
+            <Rodape />
           </main>
         </div>
         <Modal aberto={modal} fechar={() => setModal(false)} />

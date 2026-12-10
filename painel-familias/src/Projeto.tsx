@@ -1,16 +1,18 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useInView } from 'motion/react';
 import {
-  ArrowRight, Check, CheckCheck, Copy, Crown, GraduationCap, Heart, House, KeyRound, Link2, Lightbulb,
-  MessageCircle, Quote, ShieldAlert, Sparkles, ThumbsDown, ThumbsUp, TrendingUp, TriangleAlert, Users,
+  ArrowRight, BookOpen, CalendarRange, Check, CheckCheck, ClipboardCheck, Copy, Crown, Eye, GraduationCap, Heart,
+  House, KeyRound, Link2, Lightbulb, Lock, MessageCircle, MonitorSmartphone, PackageCheck, ShieldAlert, Sparkles,
+  Target, ThumbsDown, ThumbsUp, Timer, TrendingUp, TriangleAlert, Users,
 } from 'lucide-react';
 import { aluno } from './data';
 import {
-  criterios, entidades, entrevistas, feedbacks, formatos, historias, indicadores, insights,
-  mudancas, relacoes, requisitos, resumoSemanal as rs, rodadas, swot, tarefasTeste,
+  aulasObservadas, criterios, cronograma, entidades, entregas, entrevistados, formatos, historias, metas,
+  participantes, relacoes, requisitos, resumoSemanal as rs, roteiroTeste, roteiros, sobre, swot, telasPrototipo, temas,
+  type Grupo,
 } from './projeto';
 import type { StatusHabilidade } from './types';
-import { Barra, Ficticio, Glass, Numero, Tag, item } from './ui';
+import { Barra, Glass, Numero, Tag, item } from './ui';
 import AnimatedContent from './rb/AnimatedContent';
 import Magnet from './rb/Magnet';
 import StarBorder from './rb/StarBorder';
@@ -132,13 +134,77 @@ export function ResumoView() {
   );
 }
 
+/* ---------------- Peças comuns do projeto ---------------- */
+
+const totalParticipantes = participantes.reduce((s, p) => s + p.n, 0);
+const CORES_P = ['#fdba74', '#fb923c', '#f97316', '#c2410c'];
+
+/** Rosca animada com os participantes por grupo. */
+function RoscaParticipantes() {
+  const R = 70, C = 2 * Math.PI * R;
+  let acc = 0;
+  return (
+    <div className="rosca-wrap">
+      <svg viewBox="0 0 200 200" className="rosca" role="img" aria-label={`Participantes por grupo, total ${totalParticipantes}`}>
+        <circle cx={100} cy={100} r={R} fill="none" stroke="rgba(249,115,22,.1)" strokeWidth={26} />
+        {participantes.map((p, i) => {
+          const frac = p.n / totalParticipantes;
+          const ini = acc; acc += frac;
+          return (
+            <motion.circle key={p.grupo} cx={100} cy={100} r={R} fill="none" stroke={CORES_P[i]} strokeWidth={26}
+              strokeDasharray={`${frac * C - 3} ${C}`} transform={`rotate(${ini * 360 - 90} 100 100)`}
+              initial={{ strokeDashoffset: frac * C }} whileInView={{ strokeDashoffset: 0 }} viewport={{ once: true }}
+              transition={{ duration: 0.9, delay: 0.2 + i * 0.2, ease: 'easeOut' }} />
+          );
+        })}
+        <text x={100} y={98} textAnchor="middle" className="rosca-n">{totalParticipantes}</text>
+        <text x={100} y={120} textAnchor="middle" className="rosca-t">participantes</text>
+      </svg>
+      <ul className="rosca-leg">
+        {participantes.map((p, i) => (
+          <li key={p.grupo}>
+            <i style={{ background: CORES_P[i] }} />
+            <span><b>{p.grupo}</b><small>{p.nota}</small></span>
+            <Barra valor={(p.n / 5) * 100} cor={CORES_P[i]} atraso={0.2 + i * 0.1} />
+            <b className="n">{p.n}</b>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export function Privacidade() {
+  return (
+    <motion.p className="privacidade" variants={item}>
+      <Lock size={14} /> Nomes de alunos e responsáveis foram substituídos para proteger sua identidade (LGPD).
+    </motion.p>
+  );
+}
+
+/** Rodapé "Sobre o projeto", mostrado em todas as telas. */
+export function Rodape() {
+  return (
+    <footer className="rodape glass-solido">
+      <div>
+        <b>{sobre.projeto}</b>
+        <span>Aluno: {sobre.aluno} · Matrícula {sobre.matricula} · {sobre.ies}</span>
+      </div>
+      <div>
+        <span>Instituição parceira: <b>{sobre.parceira}</b> · CNPJ {sobre.cnpj}</span>
+        <span>Período: {sobre.periodo}</span>
+      </div>
+    </footer>
+  );
+}
+
 /* ---------------- Projeto: visão geral ---------------- */
 
 const ETAPAS = [
-  { id: 'inicio', nome: 'Problema', txt: 'Pais sem visibilidade da evolução entre as aulas.' },
-  { id: 'imersao', nome: 'Imersão', txt: '9 entrevistas (6 famílias, 3 professores) e SWOT.' },
+  { id: 'problema', nome: 'Problema', txt: 'Pais sem visibilidade clara da evolução do filho entre as aulas.' },
+  { id: 'imersao', nome: 'Imersão', txt: '9 entrevistas (3 responsáveis, 5 professores, 1 direção) e 3 aulas observadas.' },
   { id: 'ideacao', nome: 'Ideação', txt: 'Mapa mental com 3 formatos e matriz de decisão.' },
-  { id: 'prototipo', nome: 'Prototipação', txt: 'Painel + WhatsApp testados com 5 famílias.' },
+  { id: 'prototipo', nome: 'Prototipação', txt: 'Painel web e resumo semanal no WhatsApp.' },
   { id: 'si', nome: 'Ligação com SI', txt: 'Requisitos, modelo de dados e protótipo.' },
 ];
 
@@ -163,6 +229,11 @@ export function VisaoGeral({ ir }: { ir: (v: string) => void }) {
         ))}
       </motion.ol>
       <div className="grade-2">
+        <Glass hover={false}>
+          <h3><Users size={18} /> Participantes do projeto</h3>
+          <p className="sub">Total de {totalParticipantes} pessoas envolvidas entre {sobre.periodo}</p>
+          <RoscaParticipantes />
+        </Glass>
         <Glass className="ods">
           <motion.div className="ods-selo" initial={{ rotateY: 90 }} whileInView={{ rotateY: 0 }} viewport={{ once: true }}
             transition={{ type: 'spring', stiffness: 120, damping: 12, delay: 0.3 }} whileHover={{ rotate: -4, scale: 1.05 }}>
@@ -174,19 +245,48 @@ export function VisaoGeral({ ir }: { ir: (v: string) => void }) {
             <p>Como o projeto contribui: família informada acompanha a tarefa, percebe dificuldades cedo e reforça em casa, o que apoia <b>resultados de aprendizagem</b> mais consistentes.</p>
           </div>
         </Glass>
+      </div>
+      <Glass hover={false}>
+        <h3><CalendarRange size={18} /> Linha do tempo do projeto</h3>
+        <p className="sub">{sobre.periodo} · Master Educação</p>
+        <ol className="tempo">
+          {cronograma.map((c, i) => (
+            <motion.li key={c.semana} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              transition={{ delay: i * 0.12, type: 'spring', stiffness: 200, damping: 20 }}>
+              <motion.span className="tempo-ponto" initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true }}
+                transition={{ delay: 0.2 + i * 0.12, type: 'spring', stiffness: 400 }}>{i + 1}</motion.span>
+              <small>{c.semana} · {c.datas}</small>
+              <b>{c.etapa}</b>
+              <ul>{c.atividades.map((a) => <li key={a}>{a}</li>)}</ul>
+            </motion.li>
+          ))}
+        </ol>
+      </Glass>
+      <div className="grade-2">
         <Glass>
-          <h3>Indicadores de sucesso</h3>
-          <p className="sub">Medidos no piloto de 4 semanas</p>
-          {indicadores.map((ind, i) => (
-            <div key={ind.nome} className="indicador">
-              <div><span>{ind.nome}</span><small>meta {ind.meta}</small></div>
+          <h3><Target size={18} /> Metas do piloto (próxima etapa)</h3>
+          <p className="sub">Indicadores que serão medidos quando o painel for implantado com as famílias</p>
+          {metas.map((m, i) => (
+            <div key={m.nome} className="indicador">
+              <span>{m.nome}</span>
               <motion.b initial={{ opacity: 0, scale: 0.5 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
-                transition={{ delay: 0.2 + i * 0.12, type: 'spring', stiffness: 300 }}>{ind.atual}<Check size={14} /></motion.b>
+                transition={{ delay: 0.2 + i * 0.12, type: 'spring', stiffness: 300 }}>meta {m.meta}</motion.b>
             </div>
           ))}
-          <Ficticio />
+        </Glass>
+        <Glass>
+          <h3><PackageCheck size={18} /> Resultados e entregas à Master</h3>
+          <ul className="entregas">
+            {entregas.map((e, i) => (
+              <motion.li key={e.nome} initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}>
+                <Check size={16} /><span><b>{e.nome}</b>{e.txt}</span>
+              </motion.li>
+            ))}
+          </ul>
         </Glass>
       </div>
+      <Privacidade />
     </section>
   );
 }
@@ -198,33 +298,32 @@ const SWOT_Q = [
   ['oportunidades', 'Oportunidades', 'Externo · positivo', TrendingUp], ['ameacas', 'Ameaças', 'Externo · negativo', ShieldAlert],
 ] as const;
 
+const GRUPOS: { id: 'todos' | Grupo; nome: string }[] = [
+  { id: 'todos', nome: 'Todas (9)' }, { id: 'familia', nome: 'Famílias (3)' },
+  { id: 'professor', nome: 'Professores (5)' }, { id: 'direcao', nome: 'Direção (1)' },
+];
+const NOME_GRUPO: Record<Grupo, string> = { familia: 'Responsáveis', professor: 'Professores', direcao: 'Direção' };
+
 export function Imersao() {
-  const [filtro, setFiltro] = useState<'todos' | 'familia' | 'professor'>('todos');
-  const lista = entrevistas.filter((e) => filtro === 'todos' || e.perfil === filtro);
+  const [filtro, setFiltro] = useState<'todos' | Grupo>('todos');
+  const lista = entrevistados.filter((e) => filtro === 'todos' || e.grupo === filtro);
+  const contados = temas.filter((t) => t.n !== undefined);
+  const roteirosVisiveis = (Object.keys(roteiros) as Grupo[]).filter((g) => filtro === 'todos' || g === filtro);
   return (
     <section className="col largo-col">
       <div className="grade-3">
-        <Glass className="kpi"><small>Entrevistas</small><b><Numero to={9} /></b><span>6 famílias · 3 professores</span></Glass>
-        <Glass className="kpi"><small>Dores mapeadas</small><b><Numero to={14} /></b><span>agrupadas em 5 temas</span></Glass>
-        <Glass className="kpi"><small>Preferem WhatsApp</small><b><Numero to={56} suffix="%" /></b><span>5 de 9 entrevistados</span></Glass>
+        <Glass className="kpi"><small>Entrevistas</small><b><Numero to={9} /></b><span>3 responsáveis · 5 professores · 1 direção</span></Glass>
+        <Glass className="kpi"><small>Aulas observadas</small><b><Numero to={3} /></b><span>2 de Matemática · 1 de Biologia</span></Glass>
+        <Glass className="kpi"><small>Participantes</small><b><Numero to={totalParticipantes} /></b><span>alunos, responsáveis, professores e direção</span></Glass>
       </div>
-      <Glass hover={false}>
-        <h3>O que ouvimos</h3>
-        <p className="sub">Temas mais citados nas 9 entrevistas (mapa de afinidade)</p>
-        {insights.map((ins, i) => (
-          <div key={ins.tema} className="barra-l">
-            <span>{ins.tema}</span><Barra valor={(ins.n / 9) * 100} atraso={i * 0.1} /><b>{ins.n}/9</b>
-          </div>
-        ))}
-      </Glass>
       <Glass hover={false}>
         <div className="rel-topo">
           <h3><Users size={18} /> Entrevistas</h3>
           <div className="filtros">
-            {(['todos', 'familia', 'professor'] as const).map((f) => (
-              <button key={f} className={filtro === f ? 'ativo' : ''} onClick={() => setFiltro(f)}>
-                {filtro === f && <motion.span layoutId="filtro-ent" className="pilula" />}
-                <span className="rot">{f === 'todos' ? 'Todas' : f === 'familia' ? 'Famílias (6)' : 'Professores (3)'}</span>
+            {GRUPOS.map((g) => (
+              <button key={g.id} className={filtro === g.id ? 'ativo' : ''} onClick={() => setFiltro(g.id)}>
+                {filtro === g.id && <motion.span layoutId="filtro-ent" className="pilula" />}
+                <span className="rot">{g.nome}</span>
               </button>
             ))}
           </div>
@@ -232,19 +331,54 @@ export function Imersao() {
         <motion.div className="grade-ent" layout>
           <AnimatePresence mode="popLayout">
             {lista.map((e, i) => (
-              <motion.article key={e.id} layout="position" className={`entrevista ${e.perfil}`}
-                initial={{ opacity: 0, scale: 0.8, rotate: -2 }} animate={{ opacity: 1, scale: 1, rotate: 0 }}
-                exit={{ opacity: 0, scale: 0.8 }} transition={{ type: 'spring', stiffness: 260, damping: 22, delay: i * 0.04 }}
-                whileHover={{ y: -6, rotate: i % 2 ? 1 : -1, boxShadow: '0 20px 40px -20px rgba(194,65,12,.45)' }}>
-                <Quote size={22} className="aspas" />
-                <b>{e.quem}</b><small>{e.contexto}</small>
-                <p>“{e.citacao}”</p>
-                <div>{e.dores.map((d) => <span key={d} className="chip">{d}</span>)}</div>
+              <motion.article key={e.id} layout="position" className={`entrevista ${e.grupo}`}
+                initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.8 }} transition={{ type: 'spring', stiffness: 260, damping: 22, delay: i * 0.03 }}
+                whileHover={{ y: -6, boxShadow: '0 20px 40px -20px rgba(194,65,12,.45)' }}>
+                <span className="ent-id">{e.id}</span>
+                <b>{e.quem}</b><small>{e.papel}</small>
+                {e.frase && <p>“{e.frase}”</p>}
               </motion.article>
             ))}
           </AnimatePresence>
         </motion.div>
-        <Ficticio />
+        <h4>Roteiro das entrevistas</h4>
+        <div className="grade-3 roteiros">
+          {roteirosVisiveis.map((g) => (
+            <motion.div key={g} className="roteiro" layout="position" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
+              <b>{NOME_GRUPO[g]}</b>
+              <ul>{roteiros[g].map((q) => <li key={q}>{q}</li>)}</ul>
+            </motion.div>
+          ))}
+        </div>
+      </Glass>
+      <Glass hover={false}>
+        <h3><Eye size={18} /> Aulas observadas</h3>
+        <p className="sub">O que cada aula mostrou que poderia chegar à família pelo painel</p>
+        <div className="grade-3">
+          {aulasObservadas.map((a, i) => (
+            <motion.div key={a.aluno} className="obs-aula" initial={{ opacity: 0, rotateY: -40 }} whileInView={{ opacity: 1, rotateY: 0 }}
+              viewport={{ once: true }} transition={{ delay: i * 0.15, type: 'spring', stiffness: 140, damping: 16 }} whileHover={{ y: -5 }}>
+              <span className={`tag ${a.disciplina === 'Biologia' ? 'info' : 'ok'}`}>{a.disciplina}</span>
+              <b>{a.aluno}</b>
+              <small><BookOpen size={13} /> {a.tema}</small>
+              <p><span>Informar à família:</span> {a.informar}</p>
+            </motion.div>
+          ))}
+        </div>
+      </Glass>
+      <Glass hover={false}>
+        <h3>{contados.length ? 'Temas mais citados nas entrevistas' : 'Temas levantados nas entrevistas'}</h3>
+        <p className="sub">Agrupados no mapa de afinidade{contados.length ? ' (número de entrevistados que citaram, de 9)' : ''}</p>
+        {contados.length
+          ? contados.map((t, i) => (
+            <div key={t.tema} className="barra-l"><span>{t.tema}</span><Barra valor={(t.n! / 9) * 100} atraso={i * 0.1} /><b>{t.n}/9</b></div>
+          ))
+          : <ul className="temas">{temas.map((t, i) => (
+            <motion.li key={t.tema} initial={{ opacity: 0, x: -14 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
+              <span className="num">{i + 1}</span>{t.tema}
+            </motion.li>
+          ))}</ul>}
       </Glass>
       <AnimatedContent distance={80} duration={0.9} blur={8} scale={0.96}>
         <div className="glass-solido bloco">
@@ -260,6 +394,7 @@ export function Imersao() {
           </div>
         </div>
       </AnimatedContent>
+      <Privacidade />
     </section>
   );
 }
@@ -321,17 +456,17 @@ export function Ideacao() {
   const melhor = Math.max(...formatos.map(total));
   return (
     <section className="col largo-col">
-      <Glass hover={false}><h3><Lightbulb size={18} /> Mapa mental dos formatos possíveis</h3><p className="sub">Gerado em sessão de brainstorming com 2 professores e a coordenação</p><MapaMental /></Glass>
+      <Glass hover={false}><h3><Lightbulb size={18} /> Mapa mental dos formatos possíveis</h3><p className="sub">Gerado em sessão com os professores e a direção da Master</p><MapaMental /></Glass>
       <Glass hover={false}>
         <h3>Matriz de decisão</h3>
-        <p className="sub">Notas de 1 a 5 em cada critério, multiplicadas pelo peso</p>
+        <p className="sub">Notas de 1 a 5 em cada critério, multiplicadas pelo peso (máximo {max})</p>
         {formatos.map((f, i) => {
           const t = total(f);
           return (
             <div key={f.nome} className={`placar ${t === melhor ? 'vence' : ''}`}>
               <div className="placar-nome">{t === melhor && <motion.span initial={{ rotate: -40, scale: 0 }} whileInView={{ rotate: 0, scale: 1 }} viewport={{ once: true }} transition={{ delay: 1.2, type: 'spring' }}><Crown size={16} /></motion.span>}{f.nome}</div>
               <Barra valor={(t / max) * 100} atraso={i * 0.15} fraca={t !== melhor} />
-              <b><Numero to={t} />/{max}</b>
+              <b>{t}/{max}</b>
             </div>
           );
         })}
@@ -344,6 +479,7 @@ export function Ideacao() {
                   <td>{c.nome}</td><td className="n">×{c.peso}</td>{formatos.map((f) => <td key={f.nome} className="n">{f.notas[c.id]}</td>)}
                 </motion.tr>
               ))}
+              <tr className="total"><td>Total ponderado</td><td className="n">/{max}</td>{formatos.map((f) => <td key={f.nome} className="n"><b>{total(f)}</b></td>)}</tr>
             </tbody>
           </table>
         </div>
@@ -352,7 +488,7 @@ export function Ideacao() {
         <StarBorder as="div" color="#f97316" trailColor="#fed7aa" theme="light" duration={7} className="decisao-borda">
           <div className="decisao">
             <h3><Sparkles size={18} /> Decisão: <GradientText colors={['#c2410c', '#f97316', '#fdba74', '#c2410c']} animationSpeed={5} className="inline-grad">combinar os formatos</GradientText></h3>
-            <p>O <b>WhatsApp</b> tem o maior alcance, mas pouca profundidade; o <b>painel web</b> tem a informação mais rica. A solução escolhida usa o painel como fonte única e envia dele um <b>resumo semanal no WhatsApp</b> com link para os detalhes. O relatório em PDF fica como opção futura.</p>
+            <p>O <b>WhatsApp</b> teve a maior nota ({melhor}/{max}) pelo alcance, mas tem pouca profundidade; o <b>painel web</b> tem a informação mais rica. Por isso a solução combina os dois: o painel é a fonte única e envia um <b>resumo semanal no WhatsApp</b> com link para os detalhes. O relatório em PDF fica como opção futura.</p>
           </div>
         </StarBorder>
       </AnimatedContent>
@@ -362,53 +498,39 @@ export function Ideacao() {
 
 /* ---------------- Prototipação ---------------- */
 
-export function Prototipacao() {
+export function Prototipacao({ ir }: { ir: (v: string) => void }) {
   return (
     <section className="col largo-col">
-      <div className="grade-2">
-        {rodadas.map((r, i) => (
-          <Glass key={r.nome} className="kpi">
-            <small>{r.nome} · {r.meio}</small>
-            <b><Numero to={r.nota} decimals={1} /><i>/5</i></b>
-            <span>satisfação média · {r.familias} famílias</span>
-            <Barra valor={(r.nota / 5) * 100} atraso={i * 0.2} fraca={i === 0} />
-          </Glass>
-        ))}
-      </div>
       <Glass hover={false}>
-        <h3>Taxa de sucesso por tarefa</h3>
-        <p className="sub">Famílias que concluíram a tarefa sem ajuda</p>
-        <div className="legenda"><span className="r1">Rodada 1</span><span className="r2">Rodada 2</span></div>
-        {tarefasTeste.map((t, i) => (
-          <div key={t.tarefa} className="tarefa-t">
-            <span>{t.tarefa}<small>{t.tempoSeg} s em média na rodada 2</small></span>
-            <div>
-              <div className="barra-l mini"><Barra valor={t.r1} fraca atraso={i * 0.1} /><b>{t.r1}%</b></div>
-              <div className="barra-l mini"><Barra valor={t.r2} atraso={0.3 + i * 0.1} /><b>{t.r2}%</b></div>
-            </div>
-          </div>
-        ))}
+        <h3><MonitorSmartphone size={18} /> Telas do protótipo</h3>
+        <p className="sub">Clique em uma tela para abri-la. As telas usam dados fictícios para demonstração.</p>
+        <div className="telas">
+          {telasPrototipo.map((t, i) => (
+            <motion.button key={t.id} className="tela" onClick={() => ir(t.id)} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }} transition={{ delay: i * 0.06 }} whileHover={{ y: -5, scale: 1.02 }} whileTap={{ scale: 0.97 }}>
+              <b>{t.nome}</b><span>{t.txt}</span><ArrowRight size={16} className="tela-seta" />
+            </motion.button>
+          ))}
+        </div>
       </Glass>
       <div className="grade-2">
         <Glass>
-          <h3>O que mudou entre as rodadas</h3>
-          <ul className="lista">{mudancas.map((m, i) => (
-            <motion.li key={m.antes} className="mudanca" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: i * 0.15 }}>
-              <s>{m.antes}</s>
-              <motion.span animate={{ x: [0, 5, 0] }} transition={{ repeat: Infinity, duration: 1.6, delay: i * 0.2 }}><ArrowRight size={16} /></motion.span>
-              <b>{m.depois}</b>
+          <h3><ClipboardCheck size={18} /> Roteiro de teste com as famílias</h3>
+          <p className="sub">Tarefas pedidas aos responsáveis durante o teste do protótipo</p>
+          <ol className="dicas">{roteiroTeste.map((t, i) => (
+            <motion.li key={t.tarefa} initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
+              <span className="num">{i + 1}</span><span className="flex1">{t.tarefa}</span>{t.concluiram && <b className="res">{t.concluiram}</b>}
             </motion.li>
-          ))}</ul>
+          ))}</ol>
         </Glass>
         <Glass>
-          <h3>O que as famílias disseram</h3>
-          {feedbacks.map((f, i) => (
-            <motion.p key={f.quem} className="obs" initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
-              transition={{ delay: i * 0.15, type: 'spring', stiffness: 200 }}>“{f.texto}”<small> — {f.quem}</small></motion.p>
-          ))}
+          <h3><Timer size={18} /> Teste com professores</h3>
+          <p className="sub">Registro da aula no formulário do professor</p>
+          <div className="indicador"><span>Tempo para preencher o relatório da aula</span><b>meta ≤ 2 min</b></div>
+          <p className="nota-campos"><b>Campos previstos</b> (modelo de dados): conteúdo, compreensão (1–5), participação (1–5), tarefa de casa e observação.</p>
         </Glass>
       </div>
-      <Ficticio />
+      <Privacidade />
     </section>
   );
 }
@@ -421,7 +543,7 @@ export function Requisitos() {
     <section className="col largo-col">
       <Glass hover={false}>
         <div className="rel-topo">
-          <div><h3>Levantamento de requisitos</h3><p className="sub">Cada requisito aponta a entrevista ou teste que o originou e a tela que o atende</p></div>
+          <div><h3>Levantamento de requisitos</h3><p className="sub">Cada requisito aponta as entrevistas que o originaram (F = família, P = professor, D = direção) e a tela que o atende</p></div>
           <div className="filtros">
             {(['RF', 'RNF'] as const).map((t) => (
               <button key={t} className={tipo === t ? 'ativo' : ''} onClick={() => setTipo(t)}>
@@ -456,7 +578,7 @@ export function Requisitos() {
       </Glass>
       <Glass hover={false}>
         <h3>Modelo de dados</h3>
-        <p className="sub">Entidades do painel, alinhadas às já existentes na plataforma de aulas</p>
+        <p className="sub">Entidades do painel, alinhadas às já existentes na plataforma de aulas da Master</p>
         <div className="grade-er">
           {entidades.map((e, i) => (
             <motion.div key={e.nome} className="entidade" initial={{ opacity: 0, y: 30, scale: 0.9 }} whileInView={{ opacity: 1, y: 0, scale: 1 }}

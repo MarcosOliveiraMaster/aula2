@@ -1,80 +1,113 @@
-// Dados FICTÍCIOS e genéricos que documentam o processo do projeto
-// (Design Thinking + Sistemas de Informação). Servem apenas para demonstração.
-import type { Entidade, Entrevista, Formato, Requisito, ResumoSemanal, TarefaTeste } from './types';
+// Dados do projeto de extensão.
+// - resumoSemanal: FICTÍCIO (demonstração das telas do painel).
+// - Todo o resto: dados reais do projeto (Relatório Final). Onde não houve medição,
+//   mostramos só a meta, sem resultado. Nomes de alunos e responsáveis são pseudônimos (LGPD).
+import type { Entidade, Formato, Requisito, ResumoSemanal } from './types';
 
 export const resumoSemanal: ResumoSemanal = {
   semana: '08/12 a 12/12',
   aulasPrevistas: 3,
   aulasRealizadas: 2,
   destaques: [
-    'Resolveu sozinho os exercícios de força resultante (Física).',
+    'Relacionou os tipos de lesão aos esportes que pratica (Biologia).',
     'Participação nota 5 na aula de 09/12.',
     'Média de Matemática subiu de 6,8 para 7,4 no mês.',
   ],
   pontosDeAtencao: [
-    'Ainda erra sinais no discriminante (Bhaskara).',
-    'Uma falta em Português ainda sem reposição.',
+    'Ainda confunde área da base com área lateral (geometria espacial).',
+    'Uma falta em Matemática ainda sem reposição.',
   ],
   habilidades: [
-    { disciplina: 'Matemática', habilidade: 'Fatorar expressões com produtos notáveis', status: 'consolidada' },
-    { disciplina: 'Matemática', habilidade: 'Resolver equações do 2º grau', status: 'desenvolvendo' },
-    { disciplina: 'Física', habilidade: 'Aplicar as Leis de Newton em problemas', status: 'consolidada' },
-    { disciplina: 'Física', habilidade: 'Decompor vetores', status: 'atencao' },
-    { disciplina: 'Química', habilidade: 'Ler a tabela periódica', status: 'consolidada' },
+    { disciplina: 'Matemática', habilidade: 'Calcular áreas de figuras planas compostas', status: 'consolidada' },
+    { disciplina: 'Matemática', habilidade: 'Calcular volume de prismas e cilindros', status: 'desenvolvendo' },
+    { disciplina: 'Biologia', habilidade: 'Identificar ossos e articulações', status: 'consolidada' },
+    { disciplina: 'Biologia', habilidade: 'Diferenciar entorse e luxação', status: 'atencao' },
   ],
   dicasEmCasa: [
-    'Peça para ele explicar, com as próprias palavras, como chega ao Δ (delta).',
-    'Reserve 20 minutos na quarta para a Lista 3 de Física.',
-    'Combine a reposição de Português pelo botão “Solicitar reagendamento”.',
+    'Peça para ele mostrar, com uma caixa de leite, o que é área da base e área lateral.',
+    'Reserve 20 minutos na quarta para o Questionário 2 de Biologia.',
+    'Combine a reposição de Matemática pelo botão “Solicitar reagendamento”.',
   ],
 };
 
-export const entrevistas: Entrevista[] = [
-  { id: 'F1', perfil: 'familia', quem: 'Família A', contexto: 'Mãe, filho no 9º ano, 2 aulas/semana',
-    citacao: 'Eu só descubro que ele está com dificuldade quando chega a nota da escola.',
-    dores: ['Descobre problemas tarde', 'Sem registro do que foi visto'] },
-  { id: 'F2', perfil: 'familia', quem: 'Família B', contexto: 'Pai, trabalha em turnos, filha no 1º ano EM',
-    citacao: 'Não consigo falar com o professor no horário da aula. Queria algo para ler à noite.',
-    dores: ['Horário incompatível', 'Prefere leitura assíncrona'] },
-  { id: 'F3', perfil: 'familia', quem: 'Família C', contexto: 'Avó responsável, pouca familiaridade com apps',
-    citacao: 'Se vier pelo WhatsApp eu leio. Aplicativo novo eu não instalo.',
-    dores: ['Baixa familiaridade digital', 'Resistência a novo app'] },
-  { id: 'F4', perfil: 'familia', quem: 'Família D', contexto: 'Mãe, dois filhos com aulas diferentes',
-    citacao: 'Pago as aulas, mas não sei se estão funcionando.',
-    dores: ['Sem evidência de evolução', 'Dúvida sobre o investimento'] },
-  { id: 'F5', perfil: 'familia', quem: 'Família E', contexto: 'Pais separados, ambos acompanham',
-    citacao: 'Cada um fica sabendo de uma parte. Precisávamos ver a mesma coisa.',
-    dores: ['Informação fragmentada'] },
-  { id: 'F6', perfil: 'familia', quem: 'Família F', contexto: 'Mãe, filho com TDAH',
-    citacao: 'Mais do que a nota, eu quero saber se ele participou e se estava bem.',
-    dores: ['Quer dados qualitativos'] },
-  { id: 'P1', perfil: 'professor', quem: 'Professor(a) 1', contexto: 'Matemática, 18 alunos',
-    citacao: 'Mando áudio para cada mãe depois da aula. Leva quase uma hora por dia.',
-    dores: ['Retrabalho manual', 'Sem padrão de relato'] },
-  { id: 'P2', perfil: 'professor', quem: 'Professor(a) 2', contexto: 'Ciências, 12 alunos',
-    citacao: 'Se for um formulário de 1 minuto no fim da aula, eu preencho.',
-    dores: ['Pouco tempo entre aulas'] },
-  { id: 'P3', perfil: 'professor', quem: 'Professor(a) 3', contexto: 'Português, 9 alunos',
-    citacao: 'Os pais perguntam a mesma coisa várias vezes porque não têm onde consultar.',
-    dores: ['Perguntas repetidas', 'Sem histórico consultável'] },
+// ---------------- Identificação ----------------
+export const sobre = {
+  projeto: 'Projeto de Extensão III – Sistemas de Informação',
+  aluno: 'Marcos Lucas da Silva Oliveira',
+  matricula: '2024095944',
+  ies: 'Anhanguera (Ampli)',
+  parceira: 'Master Educação LTDA',
+  cnpj: '48.055.955/0001-72',
+  periodo: '05/11/2026 a 05/12/2026',
+};
+
+// ---------------- Participantes (total 12) ----------------
+export const participantes = [
+  { grupo: 'Alunos', n: 3, nota: 'observados em aula' },
+  { grupo: 'Responsáveis', n: 3, nota: 'entrevistados' },
+  { grupo: 'Professores', n: 5, nota: 'entrevistados' },
+  { grupo: 'Direção', n: 1, nota: 'entrevistada' },
 ];
 
-// Afinidade: dores agrupadas com número de entrevistados que as citaram (de 9).
-export const insights = [
-  { tema: 'Não sabem o que foi trabalhado em cada aula', n: 7 },
-  { tema: 'Só percebem dificuldades quando sai a nota da escola', n: 6 },
-  { tema: 'Preferem receber pelo WhatsApp', n: 5 },
-  { tema: 'Professores gastam tempo relatando um a um', n: 3 },
-  { tema: 'Querem ver evolução ao longo dos meses', n: 5 },
+// Linha do tempo (4 semanas dentro do período do projeto).
+export const cronograma = [
+  { semana: 'Semana 1', datas: '05/11 a 11/11', etapa: 'Imersão', atividades: ['Alinhamento com a direção da Master', 'Entrevistas com responsáveis, professores e direção'] },
+  { semana: 'Semana 2', datas: '12/11 a 18/11', etapa: 'Imersão e análise', atividades: ['Observação de 3 aulas (Matemática e Biologia)', 'Mapa de afinidade e análise SWOT'] },
+  { semana: 'Semana 3', datas: '19/11 a 25/11', etapa: 'Ideação e SI', atividades: ['Mapa mental e matriz de decisão', 'Levantamento de requisitos e modelagem de dados'] },
+  { semana: 'Semana 4', datas: '26/11 a 05/12', etapa: 'Prototipação e entrega', atividades: ['Protótipo do painel e do resumo no WhatsApp', 'Apresentação dos resultados à Master'] },
+];
+
+// ---------------- Imersão ----------------
+export type Grupo = 'familia' | 'professor' | 'direcao';
+
+export interface Entrevistado { id: string; grupo: Grupo; quem: string; papel: string; frase?: string }
+
+// Frases reais: preencher o campo "frase" com o que cada pessoa disse na entrevista.
+export const entrevistados: Entrevistado[] = [
+  { id: 'F1', grupo: 'familia', quem: 'Família A', papel: 'Responsável' },
+  { id: 'F2', grupo: 'familia', quem: 'Família B', papel: 'Responsável' },
+  { id: 'F3', grupo: 'familia', quem: 'Família C', papel: 'Responsável' },
+  { id: 'P1', grupo: 'professor', quem: 'Professor(a) 1', papel: 'Professor(a)' },
+  { id: 'P2', grupo: 'professor', quem: 'Professor(a) 2', papel: 'Professor(a)' },
+  { id: 'P3', grupo: 'professor', quem: 'Professor(a) 3', papel: 'Professor(a)' },
+  { id: 'P4', grupo: 'professor', quem: 'Professor(a) 4', papel: 'Professor(a)' },
+  { id: 'P5', grupo: 'professor', quem: 'Professor(a) 5', papel: 'Professor(a)' },
+  { id: 'D1', grupo: 'direcao', quem: 'Direção', papel: 'Ester Calazans, CEO da Master Educação' },
+];
+
+// Roteiro usado em cada grupo de entrevista.
+export const roteiros: Record<Grupo, string[]> = {
+  familia: ['Como você acompanha hoje as aulas do seu filho?', 'O que gostaria de saber depois de cada aula?', 'Por qual canal prefere receber essas informações?'],
+  professor: ['Como você relata hoje a aula para a família?', 'Quanto tempo teria para registrar cada aula?', 'O que a família mais pergunta?'],
+  direcao: ['Quais reclamações das famílias chegam à direção?', 'Que dados a Master já tem sobre as aulas?', 'O que tornaria o painel viável para a equipe?'],
+};
+
+export const aulasObservadas = [
+  { aluno: 'Aluno(a) A', disciplina: 'Matemática', tema: 'Geometria plana',
+    informar: 'Conteúdo trabalhado, exercícios em que teve dificuldade e tarefa para casa.' },
+  { aluno: 'Aluno(a) B', disciplina: 'Biologia', tema: 'Lesões no esporte',
+    informar: 'Tema da aula, participação e como o assunto se liga à rotina do aluno.' },
+  { aluno: 'Aluno(a) C', disciplina: 'Matemática', tema: 'Geometria espacial',
+    informar: 'Conteúdo trabalhado, ponto de atenção e o que reforçar até a próxima aula.' },
+];
+
+// Temas levantados nas entrevistas. Contagem (de 9) preenchida apenas quando apurada.
+export const temas: { tema: string; n?: number }[] = [
+  { tema: 'Não sabem o que foi trabalhado em cada aula' },
+  { tema: 'Só percebem dificuldades quando sai a nota da escola' },
+  { tema: 'Preferem receber informações pelo WhatsApp' },
+  { tema: 'Professores gastam tempo relatando a aula um a um' },
+  { tema: 'Querem ver a evolução ao longo dos meses' },
 ];
 
 export const swot = {
-  forcas: ['Dados de aulas e agenda já existem na plataforma', 'Professores próximos das famílias', 'Canal de WhatsApp já usado'],
+  forcas: ['Dados de aulas e agenda já existem na plataforma da Master', 'Professores próximos das famílias', 'Canal de WhatsApp já usado'],
   fraquezas: ['Relatos hoje são informais e sem padrão', 'Equipe pequena de desenvolvimento', 'Nenhum histórico estruturado de desempenho'],
   oportunidades: ['Famílias dispostas a acompanhar mais de perto', 'Diferencial frente a concorrentes', 'Alinhamento com a ODS 4.1'],
-  ameacas: ['Professores sem tempo para preencher relatórios', 'Baixa adesão a um app novo', 'Privacidade de dados de menores (LGPD)'],
+  ameacas: ['Professores sem tempo para preencher relatórios', 'Baixa adesão a um aplicativo novo', 'Privacidade de dados de menores (LGPD)'],
 };
 
+// ---------------- Ideação ----------------
 export const formatos: Formato[] = [
   { nome: 'Relatório semanal', ideias: ['PDF por e-mail', 'Resumo das aulas da semana', 'Impressão opcional'],
     notas: { alcance: 3, esforcoProfessor: 3, riqueza: 4, custo: 4 } },
@@ -91,51 +124,59 @@ export const criterios: { id: keyof Formato['notas']; nome: string; peso: number
   { id: 'custo', nome: 'Baixo custo de desenvolvimento', peso: 1 },
 ];
 
-export const tarefasTeste: TarefaTeste[] = [
-  { tarefa: 'Descobrir o que foi visto na última aula', r1: 75, r2: 100, tempoSeg: 18 },
-  { tarefa: 'Encontrar a tarefa de casa da semana', r1: 50, r2: 100, tempoSeg: 22 },
-  { tarefa: 'Dizer se o aluno melhorou em Matemática', r1: 50, r2: 80, tempoSeg: 35 },
-  { tarefa: 'Pedir o reagendamento de uma aula', r1: 25, r2: 80, tempoSeg: 41 },
+// ---------------- Prototipação ----------------
+export const telasPrototipo = [
+  { id: 'inicio', nome: 'Início', txt: 'Frequência, compreensão média e próximas aulas.' },
+  { id: 'resumo', nome: 'Resumo semanal', txt: 'Destaques, pontos de atenção, habilidades e dicas para casa.' },
+  { id: 'relatorios', nome: 'Relatórios de aula', txt: 'Conteúdo, compreensão, participação e tarefa de cada aula.' },
+  { id: 'agenda', nome: 'Agenda', txt: 'Próximas aulas, histórico e pedido de reagendamento.' },
+  { id: 'evolucao', nome: 'Evolução', txt: 'Média mensal por disciplina.' },
+  { id: 'avisos', nome: 'Avisos', txt: 'Mensagens do painel e do WhatsApp.' },
 ];
 
-export const rodadas = [
-  { nome: 'Rodada 1', meio: 'Protótipo em papel / imagens', familias: 4, nota: 3.4 },
-  { nome: 'Rodada 2', meio: 'Painel navegável (esta versão)', familias: 5, nota: 4.4 },
+// Roteiro de teste: tarefas pedidas aos participantes. Resultados só entram quando medidos.
+export const roteiroTeste: { tarefa: string; concluiram?: string }[] = [
+  { tarefa: 'Descobrir o que foi visto na última aula' },
+  { tarefa: 'Encontrar a tarefa de casa da semana' },
+  { tarefa: 'Dizer se o aluno melhorou em Matemática' },
+  { tarefa: 'Pedir o reagendamento de uma aula' },
 ];
 
-export const mudancas = [
-  { antes: 'Notas de 1 a 5 em números', depois: 'Barras de nível, mais fáceis de ler' },
-  { antes: 'Tarefa de casa escondida no relatório', depois: 'Tarefa destacada com ícone próprio' },
-  { antes: 'Resumo só dentro do painel', depois: 'Mesmo resumo enviado no WhatsApp com link' },
-  { antes: 'Reagendar por ligação', depois: 'Botão “Solicitar reagendamento” na agenda' },
+export const metas = [
+  { nome: 'Famílias que leem o resumo semanal', meta: '≥ 70%' },
+  { nome: 'Aulas com relatório preenchido', meta: '≥ 90%' },
+  { nome: 'Tempo do professor para registrar a aula', meta: '≤ 2 min' },
+  { nome: 'Famílias que dizem entender a evolução', meta: '≥ 80%' },
 ];
 
-export const feedbacks = [
-  { quem: 'Família A', texto: 'O resumo da semana é a primeira coisa que eu quero ver. Está no lugar certo.' },
-  { quem: 'Família C', texto: 'Pelo WhatsApp ficou ótimo. Abri o painel só quando quis ver o gráfico.' },
-  { quem: 'Família D', texto: 'Senti falta de saber como ajudar em casa.' },
+export const entregas = [
+  { nome: 'Diagnóstico', txt: 'Entrevistas, aulas observadas, temas levantados e análise SWOT.' },
+  { nome: 'Requisitos', txt: 'Requisitos funcionais e não funcionais priorizados (MoSCoW) e histórias de usuário.' },
+  { nome: 'Modelo de dados', txt: 'Entidades e relacionamentos alinhados à plataforma da Master.' },
+  { nome: 'Protótipo', txt: 'Painel web navegável e modelo do resumo semanal no WhatsApp.' },
+  { nome: 'Plano de implantação', txt: 'Piloto com as famílias, metas de acompanhamento e próximos passos.' },
 ];
 
+// ---------------- Requisitos ----------------
 export const requisitos: Requisito[] = [
-  { id: 'RF01', tipo: 'RF', descricao: 'Exibir o relatório de cada aula realizada (conteúdo, compreensão, participação, observação).', prioridade: 'Must', origem: 'F1, F4, P3', tela: 'Relatórios de aula' },
-  { id: 'RF02', tipo: 'RF', descricao: 'Professor registra o relatório em formulário de até 1 minuto.', prioridade: 'Must', origem: 'P1, P2', tela: 'App do professor' },
-  { id: 'RF03', tipo: 'RF', descricao: 'Gerar resumo semanal automático a partir dos relatórios.', prioridade: 'Must', origem: 'F2, F4', tela: 'Resumo semanal' },
-  { id: 'RF04', tipo: 'RF', descricao: 'Enviar o resumo semanal e alertas de falta pelo WhatsApp.', prioridade: 'Must', origem: 'F3, F2', tela: 'Avisos' },
-  { id: 'RF05', tipo: 'RF', descricao: 'Mostrar evolução mensal da média por disciplina.', prioridade: 'Should', origem: 'F4, F6', tela: 'Evolução' },
-  { id: 'RF06', tipo: 'RF', descricao: 'Listar aulas futuras e permitir pedido de reagendamento.', prioridade: 'Should', origem: 'F2', tela: 'Agenda' },
-  { id: 'RF07', tipo: 'RF', descricao: 'Permitir mais de um responsável por aluno com a mesma visão.', prioridade: 'Should', origem: 'F5', tela: 'Início' },
-  { id: 'RF08', tipo: 'RF', descricao: 'Sugerir atividades para a família apoiar em casa.', prioridade: 'Could', origem: 'Teste rodada 2', tela: 'Resumo semanal' },
-  { id: 'RNF01', tipo: 'RNF', descricao: 'Funcionar em celular, em telas a partir de 360 px.', prioridade: 'Must', origem: 'F2, F3', tela: 'Todas' },
-  { id: 'RNF02', tipo: 'RNF', descricao: 'Acesso apenas do responsável vinculado ao aluno (LGPD).', prioridade: 'Must', origem: 'SWOT – ameaças', tela: 'Login' },
-  { id: 'RNF03', tipo: 'RNF', descricao: 'Linguagem simples, sem jargão pedagógico.', prioridade: 'Must', origem: 'F3, F6', tela: 'Todas' },
-  { id: 'RNF04', tipo: 'RNF', descricao: 'Consumir os dados da plataforma de aulas via API, sem cadastro duplicado.', prioridade: 'Should', origem: 'SWOT – forças', tela: 'Integração' },
+  { id: 'RF01', tipo: 'RF', descricao: 'Exibir o relatório de cada aula realizada (conteúdo, compreensão, participação, observação).', prioridade: 'Must', origem: 'F1–F3', tela: 'Relatórios de aula' },
+  { id: 'RF02', tipo: 'RF', descricao: 'Professor registra o relatório da aula em formulário de até 2 minutos.', prioridade: 'Must', origem: 'P1–P5', tela: 'App do professor' },
+  { id: 'RF03', tipo: 'RF', descricao: 'Gerar resumo semanal automático a partir dos relatórios.', prioridade: 'Must', origem: 'F1–F3, D1', tela: 'Resumo semanal' },
+  { id: 'RF04', tipo: 'RF', descricao: 'Enviar o resumo semanal e alertas de falta pelo WhatsApp.', prioridade: 'Must', origem: 'F1–F3', tela: 'Avisos' },
+  { id: 'RF05', tipo: 'RF', descricao: 'Mostrar evolução mensal da média por disciplina.', prioridade: 'Should', origem: 'F1–F3, D1', tela: 'Evolução' },
+  { id: 'RF06', tipo: 'RF', descricao: 'Listar aulas futuras e permitir pedido de reagendamento.', prioridade: 'Should', origem: 'F1–F3, P1–P5', tela: 'Agenda' },
+  { id: 'RF08', tipo: 'RF', descricao: 'Sugerir atividades para a família apoiar em casa.', prioridade: 'Could', origem: 'P1–P5', tela: 'Resumo semanal' },
+  { id: 'RNF01', tipo: 'RNF', descricao: 'Funcionar em celular, em telas a partir de 360 px.', prioridade: 'Must', origem: 'F1–F3', tela: 'Todas' },
+  { id: 'RNF02', tipo: 'RNF', descricao: 'Acesso apenas do responsável vinculado ao aluno (LGPD).', prioridade: 'Must', origem: 'D1, SWOT', tela: 'Login' },
+  { id: 'RNF03', tipo: 'RNF', descricao: 'Linguagem simples, sem jargão pedagógico.', prioridade: 'Must', origem: 'F1–F3', tela: 'Todas' },
+  { id: 'RNF04', tipo: 'RNF', descricao: 'Consumir os dados da plataforma de aulas via API, sem cadastro duplicado.', prioridade: 'Should', origem: 'D1, SWOT', tela: 'Integração' },
 ];
 
 export const historias = [
   'Como responsável, quero ler um resumo da semana no WhatsApp para saber como meu filho foi sem precisar abrir outro app.',
   'Como responsável, quero ver o que foi trabalhado em cada aula para acompanhar o conteúdo e cobrar a tarefa.',
-  'Como professor, quero registrar a aula em menos de um minuto para não perder tempo entre atendimentos.',
-  'Como coordenação, quero saber quais famílias leem os resumos para medir o engajamento.',
+  'Como professor, quero registrar a aula em até 2 minutos para não perder tempo entre atendimentos.',
+  'Como direção, quero saber quais famílias leem os resumos para medir o engajamento.',
 ];
 
 export const entidades: Entidade[] = [
@@ -156,11 +197,4 @@ export const relacoes = [
   ['Aula', '1 : 0..1', 'RelatorioAula', 'só aulas realizadas têm relatório'],
   ['Aluno', '1 : N', 'ResumoSemanal', 'um resumo por semana'],
   ['Responsavel', '1 : N', 'Notificacao', 'painel ou WhatsApp'],
-];
-
-export const indicadores = [
-  { nome: 'Famílias que leem o resumo semanal', meta: '≥ 70%', atual: '78%' },
-  { nome: 'Aulas com relatório preenchido', meta: '≥ 90%', atual: '92%' },
-  { nome: 'Tempo do professor por relatório', meta: '≤ 1 min', atual: '48 s' },
-  { nome: 'Famílias que dizem entender a evolução', meta: '≥ 80%', atual: '80%' },
 ];
