@@ -8,7 +8,7 @@ import {
 import { aluno } from './data';
 import {
   aulasObservadas, criterios, cronograma, entidades, entregas, entrevistados, formatos, historias, metas,
-  participantes, relacoes, requisitos, resumoSemanal as rs, roteiroTeste, roteiros, sobre, swot, telasPrototipo, temas, citaram,
+  participantes, relacoes, requisitos, resumoSemanal as rs, roteiroTeste, roteiros, sobre, swot, telasPrototipo, temas, citaram, comentariosProfessores, decisoes,
   type Grupo,
 } from './projeto';
 import type { StatusHabilidade } from './types';
@@ -261,6 +261,21 @@ export function VisaoGeral({ ir }: { ir: (v: string) => void }) {
             </motion.li>
           ))}
         </ol>
+      </Glass>
+      <Glass hover={false}>
+        <h3><Lightbulb size={18} /> Decisões tomadas a partir dos dados</h3>
+        <p className="sub">Do relatório de tomada de decisão entregue à Master</p>
+        <div className="decisoes">
+          {decisoes.map((d, i) => (
+            <motion.div key={d.titulo} className="decisao-card" initial={{ opacity: 0, y: 24, scale: 0.96 }} whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true }} transition={{ delay: i * 0.1, type: 'spring', stiffness: 220, damping: 20 }} whileHover={{ y: -5 }}>
+              <span className="num">{i + 1}</span>
+              <b>{d.titulo}</b>
+              <small>Base: {d.base}</small>
+              <p>{d.acao}</p>
+            </motion.div>
+          ))}
+        </div>
       </Glass>
       <div className="grade-2">
         <Glass>
@@ -517,7 +532,7 @@ export function Prototipacao({ ir }: { ir: (v: string) => void }) {
       <div className="grade-2">
         <Glass>
           <h3><ClipboardCheck size={18} /> Roteiro de teste com as famílias</h3>
-          <p className="sub">Tarefas pedidas aos responsáveis durante o teste do protótipo</p>
+          <p className="sub">Tarefas pedidas aos responsáveis. Todos os participantes olharam e usaram o painel.</p>
           <ol className="dicas">{roteiroTeste.map((t, i) => (
             <motion.li key={t.tarefa} initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
               <span className="num">{i + 1}</span><span className="flex1">{t.tarefa}</span>{t.concluiram && <b className="res">{t.concluiram}</b>}
@@ -531,6 +546,11 @@ export function Prototipacao({ ir }: { ir: (v: string) => void }) {
           <div className="indicador"><span>Meta para o piloto</span><b>≤ 2 min</b></div>
           <p className="nota-campos">O tempo medido no teste ficou acima da meta de 2 minutos definida para o piloto.</p>
           <p className="nota-campos"><b>Campos previstos</b> (modelo de dados): conteúdo, compreensão (1–5), participação (1–5), tarefa de casa e observação.</p>
+          <h4><MessageCircle size={16} /> O que os professores disseram</h4>
+          {comentariosProfessores.map((c, i) => (
+            <motion.p key={c.quem} className="obs" initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
+              transition={{ delay: i * 0.1, type: 'spring', stiffness: 200 }}>“{c.texto}”<small> — {c.quem}</small></motion.p>
+          ))}
         </Glass>
       </div>
       <Privacidade />

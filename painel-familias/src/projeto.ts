@@ -53,8 +53,9 @@ export const participantes = [
 export const cronograma = [
   { semana: 'Etapa 1', datas: '', etapa: 'Entendimento da dor', atividades: ['Reunião com a direção para entender o problema'] },
   { semana: 'Etapa 2', datas: '', etapa: 'Montagem do projeto', atividades: ['Requisitos, modelo de dados e protótipo do painel'] },
-  { semana: 'Etapa 3', datas: '', etapa: 'Alinhamento e aplicação', atividades: ['Nova reunião com a direção: apresentação, alinhamentos e entrevista', 'Aplicação do software na Master'] },
-  { semana: 'Etapa 4', datas: '', etapa: 'Entrevistas e decisão', atividades: ['Entrevistas com professores e responsáveis e observação das aulas com os alunos, nesta ordem', 'Dados registrados na plataforma', 'Relatório de tomada de decisão'] },
+  { semana: 'Etapa 3', datas: '', etapa: 'Alinhamento e aplicação', atividades: ['Apresentação à direção e pontos de alinhamento', 'Aplicação do software na Master'] },
+  { semana: 'Etapa 4', datas: '12/11 a 16/11', etapa: 'Entrevistas e observação', atividades: ['12/11 · Administrativo da Master (direção)', '14/11 · Responsáveis', '14/11 · Alunos (observação das aulas)', '16/11 · Professores'] },
+  { semana: 'Etapa 5', datas: '17/11 a 05/12', etapa: 'Dados e decisão', atividades: ['Dados registrados na plataforma', 'Relatório de tomada de decisão'] },
 ];
 
 // ---------------- Imersão ----------------
@@ -150,6 +151,26 @@ export const roteiroTeste: { tarefa: string; concluiram?: string }[] = [
   { tarefa: 'Encontrar a tarefa de casa da semana' },
   { tarefa: 'Dizer se o aluno melhorou em Matemática' },
   { tarefa: 'Pedir o reagendamento de uma aula' },
+];
+
+// Comentários dos professores sobre o formulário de registro da aula.
+export const comentariosProfessores = [
+  { quem: 'Professor(a) 1', texto: 'O formulário é claro, mas no começo levei um tempo para entender cada campo.' },
+  { quem: 'Professor(a) 2', texto: 'As escalas de compreensão e participação ajudam a padronizar o relato.' },
+  { quem: 'Professor(a) 3', texto: 'Com a prática deve ficar mais rápido; poderia lembrar a tarefa da aula anterior.' },
+  { quem: 'Professor(a) 4', texto: 'Gostei de a família receber o resumo sem eu precisar mandar mensagem para cada uma.' },
+];
+
+// Decisões tomadas a partir dos dados (relatório de tomada de decisão).
+export const decisoes = [
+  { titulo: 'Resumo semanal no WhatsApp como canal principal', base: 'Maior nota na matriz (38/45) e preferência citada nas entrevistas (T4)',
+    acao: 'Enviar o resumo toda semana com link para o painel, que guarda os detalhes.' },
+  { titulo: 'Relatório de aula padronizado', base: 'Comunicação informal e sem padrão (T2, 4 de 9 entrevistados)',
+    acao: 'Todos os professores usam os mesmos campos: conteúdo, compreensão, participação, tarefa e observação.' },
+  { titulo: 'Simplificar o formulário do professor', base: 'Tempo medido de cerca de 4 min, acima da meta de 2 min (T3)',
+    acao: 'Reduzir e pré-preencher campos para chegar à meta no piloto.' },
+  { titulo: 'Conteúdo e tarefa em destaque para a família', base: 'Falta de visibilidade do que é trabalhado na aula (T1, 5 de 9)',
+    acao: 'Mostrar primeiro o que foi visto na aula e a tarefa de casa, no painel e no resumo.' },
 ];
 
 export const metas = [
