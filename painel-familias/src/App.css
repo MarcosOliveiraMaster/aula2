@@ -275,3 +275,8 @@ h4{font-size:14px;font-weight:800;margin:18px 0 8px;color:var(--l2);display:flex
 .flex1{flex:1}.res{color:var(--l2);white-space:nowrap}
 .nota-campos{font-size:13.5px;color:#44403c;margin-top:12px;line-height:1.5}
 @media(max-width:820px){.tempo{grid-template-columns:minmax(0,1fr)}.tempo::before{display:none}.rosca-wrap{grid-template-columns:minmax(0,1fr);justify-items:center}.rosca-leg{width:100%}.demo-faixa{white-space:normal}}
+.tema-l{padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.quem{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.chip-g{display:inline-block;font-size:11px;font-weight:800;border-radius:7px;padding:1px 7px}
+.chip-g.familia{background:#ffedd5;color:var(--l2)}.chip-g.professor{background:#fed7aa;color:#9a3412}.chip-g.direcao{background:#9a3412;color:#fff}
+.legenda-g{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--mut);margin-top:12px}

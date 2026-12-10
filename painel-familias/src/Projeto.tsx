@@ -8,7 +8,7 @@ import {
 import { aluno } from './data';
 import {
   aulasObservadas, criterios, cronograma, entidades, entregas, entrevistados, formatos, historias, metas,
-  participantes, relacoes, requisitos, resumoSemanal as rs, roteiroTeste, roteiros, sobre, swot, telasPrototipo, temas,
+  participantes, relacoes, requisitos, resumoSemanal as rs, roteiroTeste, roteiros, sobre, swot, telasPrototipo, temas, citaram,
   type Grupo,
 } from './projeto';
 import type { StatusHabilidade } from './types';
@@ -307,7 +307,6 @@ const NOME_GRUPO: Record<Grupo, string> = { familia: 'Responsáveis', professor:
 export function Imersao() {
   const [filtro, setFiltro] = useState<'todos' | Grupo>('todos');
   const lista = entrevistados.filter((e) => filtro === 'todos' || e.grupo === filtro);
-  const contados = temas.filter((t) => t.n !== undefined);
   const roteirosVisiveis = (Object.keys(roteiros) as Grupo[]).filter((g) => filtro === 'todos' || g === filtro);
   return (
     <section className="col largo-col">
@@ -337,7 +336,8 @@ export function Imersao() {
                 whileHover={{ y: -6, boxShadow: '0 20px 40px -20px rgba(194,65,12,.45)' }}>
                 <span className="ent-id">{e.id}</span>
                 <b>{e.quem}</b><small>{e.papel}</small>
-                {e.frase && <p>“{e.frase}”</p>}
+                <p>“{e.frase}”</p>
+                <div>{e.temas.map((t) => <span key={t} className="chip">{temas.find((x) => x.id === t)!.tema}</span>)}</div>
               </motion.article>
             ))}
           </AnimatePresence>
@@ -368,17 +368,18 @@ export function Imersao() {
         </div>
       </Glass>
       <Glass hover={false}>
-        <h3>{contados.length ? 'Temas mais citados nas entrevistas' : 'Temas levantados nas entrevistas'}</h3>
-        <p className="sub">Agrupados no mapa de afinidade{contados.length ? ' (número de entrevistados que citaram, de 9)' : ''}</p>
-        {contados.length
-          ? contados.map((t, i) => (
-            <div key={t.tema} className="barra-l"><span>{t.tema}</span><Barra valor={(t.n! / 9) * 100} atraso={i * 0.1} /><b>{t.n}/9</b></div>
-          ))
-          : <ul className="temas">{temas.map((t, i) => (
-            <motion.li key={t.tema} initial={{ opacity: 0, x: -14 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.08 }}>
-              <span className="num">{i + 1}</span>{t.tema}
-            </motion.li>
-          ))}</ul>}
+        <h3>Temas mais citados nas entrevistas</h3>
+        <p className="sub">Mapa de afinidade: quantos dos 9 entrevistados citaram cada tema, e quem</p>
+        {[...temas].sort((x, y) => citaram(y.id).length - citaram(x.id).length).map((t, i) => {
+          const quem = citaram(t.id);
+          return (
+            <div key={t.id} className="tema-l">
+              <div className="barra-l"><span>{t.tema}</span><Barra valor={(quem.length / 9) * 100} atraso={i * 0.1} /><b>{quem.length}/9</b></div>
+              <div className="quem">{quem.map((q) => <span key={q.id} className={`chip-g ${q.grupo}`}>{q.id}</span>)}</div>
+            </div>
+          );
+        })}
+        <div className="legenda-g"><span className="chip-g familia">F</span> família <span className="chip-g professor">P</span> professor(a) <span className="chip-g direcao">D</span> direção</div>
       </Glass>
       <AnimatedContent distance={80} duration={0.9} blur={8} scale={0.96}>
         <div className="glass-solido bloco">

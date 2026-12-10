@@ -53,26 +53,36 @@ export const participantes = [
 export const cronograma = [
   { semana: 'Etapa 1', datas: '', etapa: 'Entendimento da dor', atividades: ['Reunião com a direção para entender o problema'] },
   { semana: 'Etapa 2', datas: '', etapa: 'Montagem do projeto', atividades: ['Requisitos, modelo de dados e protótipo do painel'] },
-  { semana: 'Etapa 3', datas: '', etapa: 'Alinhamento e aplicação', atividades: ['Nova reunião com a direção: apresentação e pontos de alinhamento', 'Aplicação do software na Master'] },
-  { semana: 'Etapa 4', datas: '', etapa: 'Entrevistas e decisão', atividades: ['Entrevistas com professores, responsáveis e alunos, nesta ordem', 'Dados registrados na plataforma', 'Relatório de tomada de decisão'] },
+  { semana: 'Etapa 3', datas: '', etapa: 'Alinhamento e aplicação', atividades: ['Nova reunião com a direção: apresentação, alinhamentos e entrevista', 'Aplicação do software na Master'] },
+  { semana: 'Etapa 4', datas: '', etapa: 'Entrevistas e decisão', atividades: ['Entrevistas com professores e responsáveis e observação das aulas com os alunos, nesta ordem', 'Dados registrados na plataforma', 'Relatório de tomada de decisão'] },
 ];
 
 // ---------------- Imersão ----------------
 export type Grupo = 'familia' | 'professor' | 'direcao';
 
-export interface Entrevistado { id: string; grupo: Grupo; quem: string; papel: string; frase?: string }
+export interface Entrevistado { id: string; grupo: Grupo; quem: string; papel: string; frase: string; temas: string[] }
 
-// Frases reais: preencher o campo "frase" com o que cada pessoa disse na entrevista.
+// "frase": síntese da fala de cada entrevistado (paráfrase, validada pelo autor do projeto).
+// "temas": temas do mapa de afinidade citados por essa pessoa.
 export const entrevistados: Entrevistado[] = [
-  { id: 'F1', grupo: 'familia', quem: 'Família A', papel: 'Responsável' },
-  { id: 'F2', grupo: 'familia', quem: 'Família B', papel: 'Responsável' },
-  { id: 'F3', grupo: 'familia', quem: 'Família C', papel: 'Responsável' },
-  { id: 'P1', grupo: 'professor', quem: 'Professor(a) 1', papel: 'Professor(a)' },
-  { id: 'P2', grupo: 'professor', quem: 'Professor(a) 2', papel: 'Professor(a)' },
-  { id: 'P3', grupo: 'professor', quem: 'Professor(a) 3', papel: 'Professor(a)' },
-  { id: 'P4', grupo: 'professor', quem: 'Professor(a) 4', papel: 'Professor(a)' },
-  { id: 'P5', grupo: 'professor', quem: 'Professor(a) 5', papel: 'Professor(a)' },
-  { id: 'D1', grupo: 'direcao', quem: 'Direção', papel: 'Ester Calazans, CEO da Master Educação' },
+  { id: 'F1', grupo: 'familia', quem: 'Família A', papel: 'Responsável', temas: ['T1'],
+    frase: 'Só descubro que meu filho está com dificuldade quando chega a nota da escola.' },
+  { id: 'F2', grupo: 'familia', quem: 'Família B', papel: 'Responsável', temas: ['T1', 'T4'],
+    frase: 'Não consigo falar com o professor no horário da aula; um resumo curto no WhatsApp já me ajudaria.' },
+  { id: 'F3', grupo: 'familia', quem: 'Família C', papel: 'Responsável', temas: ['T1'],
+    frase: 'Pago as aulas, mas não sei direito o que foi trabalhado nem se ele está evoluindo.' },
+  { id: 'P1', grupo: 'professor', quem: 'Professor(a) 1', papel: 'Professor(a)', temas: ['T2', 'T3'],
+    frase: 'Hoje mando áudio para cada família depois da aula, e isso toma muito tempo.' },
+  { id: 'P2', grupo: 'professor', quem: 'Professor(a) 2', papel: 'Professor(a)', temas: ['T3'],
+    frase: 'Se o registro for rápido, no fim da aula, consigo preencher sempre.' },
+  { id: 'P3', grupo: 'professor', quem: 'Professor(a) 3', papel: 'Professor(a)', temas: ['T2'],
+    frase: 'Cada professor relata a aula de um jeito, então a família recebe informações diferentes.' },
+  { id: 'P4', grupo: 'professor', quem: 'Professor(a) 4', papel: 'Professor(a)', temas: ['T1', 'T2'],
+    frase: 'Os pais perguntam a mesma coisa várias vezes porque não têm onde consultar.' },
+  { id: 'P5', grupo: 'professor', quem: 'Professor(a) 5', papel: 'Professor(a)', temas: ['T4'],
+    frase: 'Pelo WhatsApp os pais respondem rápido; outro aplicativo eles dificilmente abririam.' },
+  { id: 'D1', grupo: 'direcao', quem: 'Ester Calazans', papel: 'Direção · CEO da Master Educação', temas: ['T1', 'T2'],
+    frase: 'Precisamos de um padrão para mostrar às famílias o que acontece nas aulas, sem sobrecarregar os professores.' },
 ];
 
 // Roteiro usado em cada grupo de entrevista.
@@ -91,14 +101,14 @@ export const aulasObservadas = [
     informar: 'Conteúdo trabalhado, ponto de atenção e o que reforçar até a próxima aula.' },
 ];
 
-// Temas levantados nas entrevistas. Contagem (de 9) preenchida apenas quando apurada.
-export const temas: { tema: string; n?: number }[] = [
-  { tema: 'Não sabem o que foi trabalhado em cada aula' },
-  { tema: 'Só percebem dificuldades quando sai a nota da escola' },
-  { tema: 'Preferem receber informações pelo WhatsApp' },
-  { tema: 'Professores gastam tempo relatando a aula um a um' },
-  { tema: 'Querem ver a evolução ao longo dos meses' },
+// Temas do mapa de afinidade. Quem citou cada tema vem de "entrevistados".
+export const temas = [
+  { id: 'T1', tema: 'Falta de visibilidade do que é trabalhado em cada aula' },
+  { id: 'T2', tema: 'Comunicação com a família informal e sem padrão' },
+  { id: 'T3', tema: 'Pouco tempo do professor para relatar a aula' },
+  { id: 'T4', tema: 'Preferência por informação curta no WhatsApp' },
 ];
+export const citaram = (id: string) => entrevistados.filter((e) => e.temas.includes(id));
 
 export const swot = {
   forcas: ['Dados de aulas e agenda já existem na plataforma da Master', 'Professores próximos das famílias', 'Canal de WhatsApp já usado'],
